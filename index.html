@@ -1,106 +1,76 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DAA revision sheet</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DAA revision sheet</title>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#000;--y:#ffd400}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#000;--ink:#fff}}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Jost,Futura,sans-serif;max-width:1060px;margin:auto;padding:24px}
-header{background:var(--y);color:#000;padding:44px 32px;clip-path:polygon(0 0,100% 0,100% 70%,92% 100%,0 100%)}
-h1{font-size:clamp(2rem,6vw,3.6rem);font-weight:800;line-height:1.05}
-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin:24px 0}
-a{color:inherit;font-weight:600}
-h2{display:flex;align-items:center;gap:12px;margin:40px 0 16px;border-bottom:3px solid var(--ink);padding-bottom:8px}
-h2 i{width:26px;height:26px;background:var(--y);flex:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;align-items:start}
-article{border:2px solid var(--ink);padding:16px;min-width:0}
-h3{font-size:1.2rem}
-pre{background:#000;color:#fff;border-left:6px solid var(--y);padding:12px;margin:10px 0;overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace}
-b.c{background:var(--y);color:#000;padding:0 6px;font-weight:600}
-.wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%}
-td,th{border:1px solid var(--ink);padding:6px 10px;text-align:left}
-th{background:var(--y);color:#000}
-@media print{article{break-inside:avoid}pre{white-space:pre-wrap;print-color-adjust:exact}}
-body{max-width:780px}
-header{clip-path:polygon(0 0,100% 0,100% 65%,90% 100%,0 100%);padding:36px 28px}
-h1{font-size:clamp(1.8rem,5vw,2.8rem)}
-h2{margin:56px 0 8px;border-bottom:2px solid var(--ink)}
-h2 i{width:20px;height:20px}
-.grid{display:block}
-article{border:0;border-bottom:1px solid #8886;padding:28px 0}
-article p{margin:6px 0}
-h3{font-size:1.35rem;margin-bottom:8px}
-b.c{font-size:.9rem;margin-right:6px}
-.ex{border:2px solid var(--y);padding:8px 14px;margin-top:12px}
-td,th{border:0;border-bottom:1px solid #8886}
-</style>
-</head>
-<body>
-<header><h1>Design and Analysis of Algorithms</h1><p>Pseudocode, analysis and complexity, grouped by strategy</p></header>
-<nav id="nav"></nav>
-<main id="main"></main>
+:root{color-scheme:light;--bg:#fff;--ink:#000}@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#000;--ink:#fff}}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.55 Jost,Futura,sans-serif;max-width:780px;margin:auto;padding:24px}
+header{background:var(--y);padding:36px 28px;clip-path:polygon(0 0,100% 0,100% 65%,90% 100%,0 100%)}h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.1}
+nav,.tabs{display:flex;flex-wrap:wrap;gap:8px 16px;margin:24px 0}a{color:inherit;font-weight:600}
+h2{display:flex;align-items:center;gap:12px;margin:56px 0 8px;border-bottom:2px solid;padding-bottom:8px}h2 i{width:20px;height:20px;flex:none}
+article{border-bottom:1px solid #8886;padding:28px 0}article p{margin:6px 0}h3{margin-bottom:8px}h4{margin:18px 0 6px}
+pre{background:#000;color:#fff;border-left:6px solid;padding:12px;margin:10px 0;overflow-x:auto;font:13px/1.5 Consolas,monospace}
+b.c{background:var(--y);padding:0 6px;margin-right:6px}.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #8886;padding:6px 10px;text-align:left}th{background:var(--y)}
+.ex{border:2px solid;padding:8px 14px;margin-top:12px}.tabs button{font:600 1rem Jost,sans-serif;padding:8px 18px;border:2px solid var(--ink);background:none;color:inherit;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--y)}[hidden]{display:none!important}
+@media print{[hidden]{display:block!important}.tabs,nav{display:none!important}pre{white-space:pre-wrap;print-color-adjust:exact}}
+</style></head><body>
+<header><h1>Design and Analysis of Algorithms</h1><p>Pseudocode, numericals and complexity, grouped by strategy</p></header>
+<nav id="nav"></nav><main id="main"></main>
 <script>
-const circle='circle(50%)',tri='polygon(50% 0,100% 100%,0 100%)',dia='polygon(50% 0,100% 50%,50% 100%,0 50%)',hex='polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)',sq='none',pen='polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%)';
-// [name, pseudocode, time, space, note]
-const S=[
-['Searching',circle,[
-['Unordered sequential search',`for i = 0 to n-1
+const dia='polygon(50% 0,100% 50%,50% 100%,0 50%)',tri='polygon(50% 0,100% 100%,0 100%)',hex='polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)';
+const shape=c=>`<i style="clip-path:${c}"></i>`;
+const table=(h,r)=>`<div class="wrap"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+// each algorithm: name | definition | theory | time | space | calculation ~ pseudocode
+const S=[['Searching','circle(50%)',[
+`Unordered sequential search|Check elements one by one.|Works on any list.|Best O(1), avg and worst O(n)|O(1)|~for i = 0 to n-1
   if A[i] == x: return i
-return -1`,'Best O(1), avg and worst O(n)','O(1)','Works on any list. A failed search always makes n comparisons.'],
-['Ordered sequential search',`for i = 0 to n-1
+return -1`,
+`Ordered sequential search|Stop once the key is passed.|Needs sorted data.|Best O(1), avg and worst O(n)|O(1)|~for i = 0 to n-1
   if A[i] == x: return i
-  if A[i] > x: break     // cannot appear later
-return -1`,'Best O(1), avg and worst O(n)','O(1)','Needs sorted data. Failed searches stop early (about n/2 on average).'],
-['Binary search',`lo = 0, hi = n-1
+  if A[i] > x: break
+return -1`,
+`Binary search|Repeatedly halve a sorted array.|Worst probes: ⌊log₂n⌋+1.|Best O(1), worst O(log n)|O(1)|T(n) = T(n/2)+1 = T(n/2^k)+k. With n/2^k = 1, k = log₂n, so O(log n).~lo = 0, hi = n-1
 while lo <= hi
-  mid = lo + (hi-lo)/2
+  mid = lo+(hi-lo)/2
   if A[mid] == x: return mid
   if A[mid] < x: lo = mid+1
   else: hi = mid-1
-return -1`,'Best O(1), worst O(log n)','O(1)','Extra topic. T(n) = T(n/2) + O(1).']]],
-['Brute force sorting',sq,[
-['Bubble sort',`for i = 0 to n-2
+return -1`]],
+['Brute force sorting','none',[
+`Bubble sort|Swap adjacent out-of-order elements.|Stable, in place.|Best O(n), avg and worst O(n²)|O(1)|(n−1)+…+1 = n(n−1)/2 = O(n²). Sorted input with flag: n−1 comparisons = O(n).~for i = 0 to n-2
   swapped = false
   for j = 0 to n-2-i
     if A[j] > A[j+1]: swap; swapped = true
-  if not swapped: break`,'Best O(n), avg and worst O(n²)','O(1)','Stable, in place. Best case relies on the swapped flag.'],
-['Selection sort',`for i = 0 to n-2
+  if not swapped: break`,
+`Selection sort|Place the next minimum in position.|Not stable, at most n−1 swaps.|All cases O(n²)|O(1)|Pass i makes n−1−i comparisons. Sum = n(n−1)/2 = Θ(n²).~for i = 0 to n-2
   m = i
   for j = i+1 to n-1
     if A[j] < A[m]: m = j
-  swap A[i], A[m]`,'All cases O(n²)','O(1)','Not stable. At most n-1 swaps.']]],
+  swap A[i], A[m]`]],
 ['Divide and conquer',tri,[
-['Merge sort',`MergeSort(A, l, r)
+`Merge sort|Split, sort halves, merge.|Stable.|All cases O(n log n)|O(n)|T(n) = 2T(n/2)+cn = 2^k T(n/2^k)+kcn. With k = log₂n: Θ(n log n).~MergeSort(A, l, r)
   if l >= r: return
   m = (l+r)/2
   MergeSort(A, l, m)
   MergeSort(A, m+1, r)
-  Merge(A, l, m, r)   // two-pointer merge`,'All cases O(n log n)','O(n)','Stable. T(n) = 2T(n/2) + O(n).'],
-['Quick sort',`QuickSort(A, l, r)
+  Merge(A, l, m, r)`,
+`Quick sort|Partition around a pivot, sort both sides.|Not stable.|Best and avg O(n log n), worst O(n²)|avg O(log n), worst O(n)|Best: 2T(n/2)+cn = Θ(n log n). Worst: T(n−1)+cn = Θ(n²). Average: (n−1)+(2/n)ΣT(k), about 2n ln n.~QuickSort(A, l, r)
   if l >= r: return
   pivot = A[r], i = l
   for j = l to r-1
     if A[j] <= pivot: swap A[i], A[j]; i++
   swap A[i], A[r]
   QuickSort(A, l, i-1)
-  QuickSort(A, i+1, r)`,'Best and avg O(n log n), worst O(n²)','Stack: avg O(log n), worst O(n)','Not stable. A random pivot makes the worst case unlikely.']]],
+  QuickSort(A, i+1, r)`]],
 ['Data structures',hex,[
-['Heap and heap sort',`Heapify(A, n, i)          // max-heap
-  big = largest of i, 2i+1, 2i+2 (within n)
-  if big != i: swap A[i], A[big]
-              Heapify(A, n, big)
+`Heap and heap sort|Max-heap: each parent ≥ its children.|Children of i: 2i+1, 2i+2.|Build O(n), sort O(n log n)|O(1) iterative|Build ≤ Σ(n/2^(h+1))·h ≤ n, so O(n). Then n−1 extractions × O(log n) = O(n log n).~Heapify(A, n, i)
+  big = largest of i, 2i+1, 2i+2 within n
+  if big != i: swap A[i], A[big]; Heapify(A, n, big)
 HeapSort(A, n)
   for i = n/2-1 down to 0: Heapify(A, n, i)
   for end = n-1 down to 1
-    swap A[0], A[end]
-    Heapify(A, end, 0)`,'Build O(n), insert and delete O(log n), sort O(n log n)','O(1) iterative (recursive Heapify: O(log n))','Complete binary tree in an array. Not stable.'],
-['Disjoint set (union-find)',`Find(x)
-  if p[x] != x: p[x] = Find(p[x])   // path compression
+    swap A[0], A[end]; Heapify(A, end, 0)`,
+`Disjoint set (union-find)|Non-overlapping sets, each with a root.|Union by rank and path compression.|O(α(n)) amortized|O(n)|A root of rank r has at least 2^r nodes, so height ≤ log₂n. With path compression: amortized O(α(n)).~Find(x)
+  if p[x] != x: p[x] = Find(p[x])
   return p[x]
 Union(a, b)
   a = Find(a), b = Find(b)
@@ -108,87 +78,1387 @@ Union(a, b)
   if rank[a] < rank[b]: swap a, b
   p[b] = a
   if rank[a] == rank[b]: rank[a]++
-  return true`,'O(α(n)) amortized per operation','O(n)','α is the inverse Ackermann function, at most 4 in practice. Used by Kruskal.']]],
+  return true`]],
 ['Graphs',dia,[
-['Breadth-first search (BFS)',`mark s; Q = [s]
+`Breadth-first search (BFS)|Visit level by level.|Shortest paths when unweighted.|O(V+E)|O(V)|~mark s; Q = [s]
 while Q not empty
   u = dequeue(Q)
   for v in adj[u]
-    if not visited[v]: mark v; enqueue(v)`,'O(V+E) with adjacency list','O(V)','Uses a queue. Gives shortest paths in unweighted graphs.'],
-['Depth-first search (DFS)',`DFS(u)
+    if not visited[v]: mark v; enqueue(v)`,
+`Depth-first search (DFS)|Go deep, then backtrack.|Finds cycles and components.|O(V+E)|O(V)|~DFS(u)
   visited[u] = true
   for v in adj[u]
-    if not visited[v]: DFS(v)`,'O(V+E) with adjacency list','O(V)','Uses a stack or recursion. Finds cycles and connected components.'],
-['DAG and topological sort (Kahn)',`compute indeg[] for all vertices
-Q = all vertices with indeg 0
+    if not visited[v]: DFS(v)`,
+`Topological sort (Kahn)|Order a DAG so u precedes v for each edge.|The order may not be unique.|O(V+E)|O(V)|Indegrees O(V+E), each vertex dequeued once, each edge decremented once: O(V+E).~compute indeg[]
+Q = vertices with indeg 0
 while Q not empty
   u = dequeue(Q); output u
   for v in adj[u]
     if --indeg[v] == 0: enqueue(v)
-if output count < V: graph has a cycle`,'O(V+E)','O(V)','A DAG is a directed graph with no cycles; only DAGs have a topological order. Alternative: reverse DFS finish order.']]],
-['Greedy',pen,[
-['Huffman coding',`Q = min-heap of (char, freq) leaves
+if output count < V: cycle`]],
+['Greedy','polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%)',[
+`Huffman coding|Prefix code from frequencies.|Merge the two least frequent nodes.|O(n log n)|O(n)|Build heap O(n). n−1 merges at O(log n) each: O(n log n).~Q = min-heap of leaves
 while size(Q) > 1
   a = extractMin(Q), b = extractMin(Q)
-  z = node(a, b), z.freq = a.freq + b.freq
+  z = node(a, b), z.freq = a.freq+b.freq
   insert(Q, z)
-return root   // left = 0, right = 1`,'O(n log n)','O(n)','Optimal prefix-free code: frequent characters get shorter codes.'],
-["Prim's MST",`key[all] = ∞, key[s] = 0
+return root`,
+`Prim's MST|Grow one tree by the cheapest edge.|Cut property.|O((V+E) log V)|O(V)|V extract-mins O(V log V), up to 2E decrease-keys O(E log V).~key[all] = ∞, key[s] = 0
 PQ = all vertices by key
 while PQ not empty
   u = extractMin(PQ)
   for (v, w) in adj[u]
     if v in PQ and w < key[v]
-      key[v] = w, parent[v] = u`,'O((V+E) log V) with binary heap; O(V²) with matrix','O(V) besides graph','Grows one tree. Good for dense graphs (matrix version).'],
-["Kruskal's MST",`sort edges by weight
+      key[v] = w, parent[v] = u`,
+`Kruskal's MST|Add lightest edges that form no cycle.|Union-find detects cycles.|O(E log V)|O(V+E)|Sort O(E log E) plus O(E·α(V)). log E ≤ 2 log V, so O(E log V).~sort edges by weight
 MakeSet(v) for all v
 for (u, v, w) in edges
-  if Union(u, v): add edge to MST`,'O(E log E) = O(E log V)','O(V+E)','Grows a forest. Good for sparse graphs.'],
-["Dijkstra's shortest path",`d[all] = ∞, d[s] = 0, PQ = {(0, s)}
+  if Union(u, v): add edge`,
+`Dijkstra's shortest path|Single-source shortest paths.|Fails with negative weights.|O((V+E) log V)|O(V+E)|At most E+1 pushes and pops at O(log V) each, plus V.~d[all] = ∞, d[s] = 0, PQ = {(0, s)}
 while PQ not empty
   (du, u) = extractMin(PQ)
   if du > d[u]: continue
   for (v, w) in adj[u]
-    if d[u] + w < d[v]
-      d[v] = d[u] + w; push (d[v], v)`,'O((V+E) log V)','O(V+E)','Extra topic. Fails with negative edge weights.']]],
-['Dynamic programming',circle,[
-['0/1 knapsack',`dp[0..W] = 0
+    if d[u]+w < d[v]: d[v] = d[u]+w; push (d[v], v)`]],
+['Dynamic programming','circle(50%)',[
+`0/1 knapsack|Maximise value within capacity W.|Loop downwards so items are not reused.|O(nW)|O(W)|n items × W capacities = O(nW). Pseudo-polynomial, as W needs log₂W bits.~dp[0..W] = 0
 for each item (wt, val)
   for c = W down to wt
-    dp[c] = max(dp[c], dp[c-wt] + val)`,'O(nW), pseudo-polynomial','O(W)','Extra topic. Greedy by value/weight is not optimal here.'],
-['Longest common subsequence',`dp[0][*] = dp[*][0] = 0
+    dp[c] = max(dp[c], dp[c-wt]+val)`,
+`Longest common subsequence|Longest sequence appearing in order in both strings.|Overlapping subproblems.|O(mn)|O(mn)|(m+1)(n+1) cells × O(1) = O(mn). Two rows give the length in O(n) space.~dp[0][*] = dp[*][0] = 0
 for i = 1 to m
   for j = 1 to n
-    if X[i] == Y[j]: dp[i][j] = dp[i-1][j-1] + 1
-    else: dp[i][j] = max(dp[i-1][j], dp[i][j-1])`,'O(mn)','O(mn)','Extra topic. Shows overlapping subproblems and optimal substructure.']]]];
-const D=`Checks elements one by one until the key is found or the list ends.|Needs no order, so no element can be skipped. Expected successful cost is (n+1)/2 if each position is equally likely.|A=[7,3,9,1,5], key 1: compare 7, 3, 9, 1. Found at index 3 after 4 comparisons; the average here is 3.
-Sequential search on a sorted list that stops once the key is passed.|Order proves absence early, but worst case stays linear.|A=[2,5,8,12,20], key 10: compare 2, 5, 8, 12, then stop. 4 elements checked instead of 5.
-Repeatedly halves a sorted array around its middle element.|Worst-case probes are ⌊log₂n⌋+1.|A=[3,8,11,15,20,27,31], key 27: mid=3 (15), go right; mid=5 (27), found in 2 probes. Worst case for n=7 is 3.
-Swaps adjacent out-of-order elements, pass after pass.|Each pass fixes the largest remaining element. Swaps equal the number of inversions.|[5,1,4,2] → [1,4,2,5] → [1,2,4,5]; a third pass makes no swap. 6 comparisons, 4 swaps.
-Picks the minimum of the unsorted part and places it next.|Always makes n(n−1)/2 comparisons, whatever the input.|[29,10,14,37,13] → [10,29,14,37,13] → [10,13,14,37,29] → [10,13,14,37,29] → [10,13,14,29,37]. 10 comparisons.
-Splits the array in half, sorts each half and merges them.|log n levels of recursion, each doing O(n) merging.|[38,27,43,3,9,82,10] → halves [3,27,38,43] and [9,10,82] → [3,9,10,27,38,43,82].
-Partitions around a pivot, then sorts both sides.|The pivot lands in its final position. Sorted input with a last-element pivot gives O(n²).|[10,80,30,90,40,50,70], pivot 70: after partition [10,30,40,50,70,90,80]; pivot index is 4.
-A max-heap is a complete binary tree where each parent ≥ its children.|For index i: children 2i+1 and 2i+2, parent ⌊(i−1)/2⌋. Height is ⌊log₂n⌋.|Build from [4,10,3,5,1] → [10,5,3,4,1]. Extract max → heap [5,4,3,1], sorted part [10].
-Maintains non-overlapping sets, each identified by a root.|Union by rank keeps trees shallow; path compression flattens them.|Elements 1 to 5: Union(1,2), Union(3,4), Union(2,4). Sets: {1,2,3,4}, {5}. Find(4) walks 4→3→1, then links 4 directly to 1.
-Visits a graph level by level from a source.|All vertices at distance k are visited before distance k+1.|Undirected edges AB, AC, BD, CD, DE from A: order A,B,C,D,E. Distance to E is 3.
-Explores as far as possible along a path before backtracking.|In directed graphs, an edge back to a vertex on the current path means a cycle.|Same graph from A, neighbours alphabetical: A,B,D,C,E.
-A linear order of a DAG with u before v for every edge u→v.|Every DAG has a vertex with indegree 0. The order may not be unique.|A→B, A→C, B→D, C→D: indegrees 0,1,1,2. Orders: ABCD or ACBD.
-A variable-length prefix code built from symbol frequencies.|Greedy choice: merge the two least frequent nodes. No code is a prefix of another.|a45 b13 c12 d16 e9 f5: merges 14, 25, 30, 55, 100. Code lengths 1,3,3,3,4,4. Total 224 bits against 300 fixed-length, saving 25.3%.
-A minimum spanning tree connects all V vertices with V−1 edges at least total weight.|Cut property: the lightest edge crossing a cut is safe to add.|Edges AB4, AC1, BC2, BD5, CD8, DE3, start A: take AC1, CB2, BD5, DE3. Cost 11.
-Builds an MST by adding the lightest edge that forms no cycle.|Union-find detects cycles.|Same graph: AC1, BC2, DE3, reject AB4 (cycle), BD5. Cost 11.
-Finds shortest paths from one source with non-negative weights.|The closest unsettled vertex already has its final distance.|Same graph from A: A=0, C=1, B=3, D=8, E=11.
-Choose items, each at most once, to maximise value within capacity W.|dp[c] = best value with capacity c. Loop downwards so an item is not reused.|(weight,value): (2,3),(3,4),(4,5),(5,6), W=5. After two items dp=[0,0,3,4,4,7]; answer 7.
-The longest sequence appearing in order, not necessarily contiguously, in both strings.|A match extends the diagonal; otherwise drop one character from either string.|X=ABCBDAB, Y=BDCABA: length 4, for example BCBA.`.split("\n").map(r=>r.split("|"));let j=0;
-const shape=c=>`<i style="clip-path:${c}"></i>`;
-const table=(h,r)=>`<div class="wrap"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
-let out=`<section id="s0"><h2>${shape(tri)}Asymptotic analysis</h2><p><b class="c">Definition</b>Describes how time or space grows as input size n grows, ignoring constants and lower-order terms.</p>`+
-table(['Notation','Meaning','Definition (n ≥ n₀, c &gt; 0)'],[
-['O','Upper bound','0 ≤ f(n) ≤ c·g(n)'],['Ω','Lower bound','0 ≤ c·g(n) ≤ f(n)'],['Θ','Tight bound','c₁g(n) ≤ f(n) ≤ c₂g(n)'],['o','Strictly smaller','f(n)/g(n) → 0'],['ω','Strictly larger','f(n)/g(n) → ∞']])+
-`<p style="margin:12px 0"><b class="c">Growth</b> 1 &lt; log n &lt; √n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2ⁿ &lt; n!</p><p style="margin-bottom:12px">Best, average and worst describe inputs; O, Ω and Θ describe bounds. Either bound can apply to any case.</p><p><b class="c">Master theorem</b> For T(n) = aT(n/b) + f(n), with a ≥ 1, b &gt; 1 and p = log<sub>b</sub>a: if f = O(n<sup>p−ε</sup>), T = Θ(n<sup>p</sup>). If f = Θ(n<sup>p</sup>), T = Θ(n<sup>p</sup> log n). If f = Ω(n<sup>p+ε</sup>) and a·f(n/b) ≤ k·f(n) for some k &lt; 1, T = Θ(f).</p><div class="ex"><p><b class="c">Numerical 1</b>3n² + 5n + 2 = Θ(n²), since 3n² ≤ f(n) ≤ 10n² for n ≥ 1.</p><p><b class="c">Numerical 2</b>2T(n/2)+n → Θ(n log n); 4T(n/2)+n → Θ(n²); T(n/2)+1 → Θ(log n); 2T(n/2)+n² → Θ(n²).</p></div></section>`;
-S.forEach(([g,c,l],k)=>out+=`<section id="s${k+1}"><h2>${shape(c)}${g}</h2><div class="grid">`+l.map(([n,p,t,s,x])=>{const [d,th,ex]=D[j++];return `<article><h3>${n}</h3><p><b class="c">Definition</b>${d}</p><p><b class="c">Theory</b>${th} ${x}</p><pre>${p.replace(/</g,'&lt;')}</pre><p><b class="c">Time</b> ${t}</p><p><b class="c">Space</b> ${s}</p><p class="ex"><b class="c">Numerical</b>${ex}</p></article>`}).join('')+'</div></section>');
-out+=`<section><h2>${shape(sq)}Greedy vs DP vs divide and conquer</h2>`+table(['Strategy','Idea','Subproblems'],[['Greedy','Take the best local choice, never undo','One remains after each choice'],['Divide and conquer','Split, solve, combine','Independent'],['Dynamic programming','Store and reuse answers','Overlapping']])+'</section>';
-main.innerHTML=out;
+    if X[i] == Y[j]: dp[i][j] = dp[i-1][j-1]+1
+    else: dp[i][j] = max(dp[i-1][j], dp[i][j-1])`]]];
+const sec=(id,c,t,body)=>`<section id="${id}"><h2>${shape(c)}${t}</h2>${body}</section>`;
+main.innerHTML=sec('s0',tri,'Asymptotic analysis','<p>Growth of time or space with input size n, ignoring constants and lower-order terms.</p>'+
+table(['Notation','Meaning','Definition (n ≥ n₀)'],[['O','Upper bound','f ≤ c·g'],['Ω','Lower bound','f ≥ c·g'],['Θ','Tight bound','c₁g ≤ f ≤ c₂g'],['o','Strictly smaller','f/g → 0'],['ω','Strictly larger','f/g → ∞']])+
+'<p>1 &lt; log n &lt; √n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2ⁿ &lt; n!</p><p><b class="c">Master theorem</b>T(n)=aT(n/b)+f(n), p=log<sub>b</sub>a. f=O(n<sup>p−ε</sup>): Θ(n<sup>p</sup>). f=Θ(n<sup>p</sup>): Θ(n<sup>p</sup> log n). f=Ω(n<sup>p+ε</sup>) with a·f(n/b) ≤ k·f(n), k&lt;1: Θ(f).</p><div class="ex"><h4>Solved numericals</h4><p>3n²+5n+2: for n≥1, 3n² ≤ f(n) ≤ 10n², so Θ(n²).</p><p>4T(n/2)+n: p=2, case 1, Θ(n²).</p><p>2T(n/2)+n: p=1, case 2, Θ(n log n).</p><p>2T(n/2)+n²: p=1, case 3 (2(n/2)² = n²/2), Θ(n²).</p></div>')+
+S.map(([g,c,l],k)=>sec('s'+(k+1),c,g,l.map(r=>{const [m,p]=r.split('~'),[n,d,th,t,s,calc]=m.split('|');return `<article><h3>${n}</h3><p><b class="c">Definition</b>${d}</p><p><b class="c">Theory</b>${th}</p><pre>${p.replace(/</g,'&lt;')}</pre><p><b class="c">Time</b>${t}</p><p><b class="c">Space</b>${s}</p><div class="calc"><h4>Calculation</h4><p>${calc}</p></div></article>`}).join(''))).join('')+
+sec('s8','none','Greedy vs DP vs divide and conquer',table(['Strategy','Idea','Subproblems'],[['Greedy','Best local choice','One remains'],['Divide and conquer','Split, solve, combine','Independent'],['Dynamic programming','Store and reuse','Overlapping']]));
 nav.innerHTML=['Asymptotics',...S.map(s=>s[0])].map((n,i)=>`<a href="#s${i}">${n}</a>`).join('');
 </script>
-</body>
-</html>
+<style>
+:root{--y:#5b21b6;--g:#15a05a}header{position:relative;color:#fff}b.c,th,pre{border-left-color:var(--g)}b.c,th,.tabs button[aria-pressed=true]{color:#fff}
+header::after{content:"";position:absolute;right:0;top:0;width:32%;height:100%;background:var(--g);clip-path:polygon(55% 0,100% 0,100% 100%,0 100%)}
+header>*{position:relative;z-index:1}
+h2 i,h2{border-color:var(--g)}h2 i{background:var(--g)}
+pre{border-left-color:var(--g)}.ex{border-color:var(--g)}h3{color:inherit;border-left:10px solid var(--g);padding-left:10px}
+.step{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;padding:8px 0;border-bottom:1px solid #8886}
+.cells{display:flex;flex-wrap:wrap}.cells span{min-width:34px;padding:4px 6px;text-align:center;border:1px solid var(--ink);margin:0 -1px -1px 0;font-weight:600}
+.cells .h{background:var(--y);color:#fff}.cells .d{background:var(--g);color:#000}
+svg{display:block;width:100%;max-width:440px;margin:10px auto}
+.mx td,.mx th{border:1px solid var(--ink);text-align:center}.mx .h{background:var(--g);color:#000}
+@media(max-width:560px){.step{grid-template-columns:1fr}}
+@media print{svg,.cells span,header::after,th,td{print-color-adjust:exact}}
+</style>
+<script>
+(()=>{
+const E=x=>x.replace(/</g,'&lt;');
+// cells: * = being examined, ^ = settled
+const R=t=>t.trim().split('\n').map(l=>{const [c,w]=l.split(';');return `<div class="step"><div class="cells">${c.trim().split(' ').map(v=>`<span class="${v.endsWith('*')?'h':v.endsWith('^')?'d':''}">${E(v.replace(/[*^]$/,''))}</span>`).join('')}</div><div>${E(w)}</div></div>`}).join('');
+const T=t=>{const [h,...r]=t.trim().split('\n').map(l=>l.split('|').map(E));return table(h,r)};
+// graph: nodes "name:x:y", edges "from>to:label:*"
+const G=(n,e,dir,alt)=>{const P={};n.split(' ').forEach(x=>{const [k,a,b]=x.split(':');P[k]=[+a,+b]});const h=Math.max(...Object.values(P).map(p=>p[1]))+30;
+return `<svg viewBox="0 0 440 ${h}" role="img" aria-label="${alt}">`+e.split(' ').map(x=>{const [ab,w,m]=x.split(':'),[u,v]=ab.split('>'),[x1,y1]=P[u],[x2,y2]=P[v],c=m?'var(--g)':'currentColor';let s=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${m?5:1.5}"/>`;
+if(dir){const g=Math.atan2(y2-y1,x2-x1)*180/Math.PI,d=Math.hypot(x2-x1,y2-y1),t=(d-24)/d;s+=`<path d="M0 0L-12-7V7Z" fill="${c}" transform="translate(${x1+(x2-x1)*t} ${y1+(y2-y1)*t}) rotate(${g})"/>`}
+if(w)s+=`<text x="${(x1+x2)/2+8}" y="${(y1+y2)/2-6}" fill="currentColor" font-weight="800">${w}</text>`;return s}).join('')+
+Object.entries(P).map(([k,[x,y]])=>`<polygon points="${x-24},${y} ${x-12},${y-20} ${x+12},${y-20} ${x+24},${y} ${x+12},${y+20} ${x-12},${y+20}" fill="var(--y)" stroke="var(--g)" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">${k}</text>`).join('')+'</svg>'};
+// adjacency / DP matrix
+const M=(cols,rows,hl='')=>`<div class="wrap mx"><table><tr><th></th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${rows.map(([n,v],i)=>`<tr><th>${n}</th>${v.map((x,j)=>`<td class="${hl.split(' ').includes(i+','+j)?'h':''}">${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const adj=(e,dir)=>{const V=[...'ABCDE'].filter(k=>e.includes(k)),m=V.map(a=>[a,V.map(()=>0)]);e.split(' ').forEach(x=>{const [ab,w]=x.split(':'),[u,v]=ab.split('>'),i=V.indexOf(u),k=V.indexOf(v);m[i][1][k]=+w||1;if(!dir)m[k][1][i]=+w||1});return '<h4>Adjacency matrix</h4>'+M(V,m)};
+const pos='A:40:110 B:150:40 C:150:180 D:290:110 E:400:110';
+const U='A>B A>C B>D C>D D>E',W='A>B:4 A>C:1 B>C:2 B>D:5 C>D:8 D>E:3';
+const mark=(e,l)=>e.split(' ').map(x=>l.includes(x.slice(0,3))?(x.split(':')[1]?x:x+':')+':*':x).join(' ');
+const graph=(e,l,alt)=>G(pos,mark(e,l),false,alt)+adj(e);
+const X=[
+R(`7* 3 9 1 5;i=0: is 7 = 1? No, move right.
+7 3* 9 1 5;i=1: is 3 = 1? No.
+7 3 9* 1 5;i=2: is 9 = 1? No.
+7 3 9 1^ 5;i=3: 1 = 1. Return index 3 after 4 comparisons.`),
+R(`2* 5 8 12 20;Key 10. 2 is not 10 and not bigger, so continue.
+2 5* 8 12 20;5 < 10, continue.
+2 5 8* 12 20;8 < 10, continue.
+2 5 8 12* 20;12 > 10. Sorted order means 10 cannot appear later. Return -1 after 4 elements.`),
+R(`3 8 11 15* 20 27 31;lo=0, hi=6, mid=3. 15 < 27, so discard indices 0 to 3.
+3 8 11 15 20 27^ 31;lo=4, hi=6, mid=5. A[5]=27. Found in 2 probes.`),
+R(`5* 1* 4 2;Pass 1: 5 > 1, swap.
+1 5* 4* 2;5 > 4, swap.
+1 4 5* 2*;5 > 2, swap. 5 reaches its final place.
+1* 4* 2 5^;Pass 2: 1 < 4, keep.
+1 4* 2* 5^;4 > 2, swap.
+1* 2* 4^ 5^;Pass 3: 1 < 2, keep. No swaps, so stop: 6 comparisons, 4 swaps.`),
+R(`29* 10* 14 37 13;i=0: minimum is 10 (4 comparisons). Swap with 29.
+10^ 29* 14 37 13*;i=1: minimum is 13 (3 comparisons). Swap with 29.
+10^ 13^ 14* 37 29;i=2: 14 is already the minimum (2 comparisons).
+10^ 13^ 14^ 37* 29*;i=3: minimum is 29 (1 comparison). Swap with 37.
+10^ 13^ 14^ 29^ 37^;Sorted after 10 comparisons.`),
+R(`38 27 43 3 9 82 10;Divide at m=3.
+38 27 43 3 | 9 82 10;Divide each half again.
+38 27 | 43 3 | 9 82 | 10;Continue until single elements.
+27 38 | 3 43 | 9 82 | 10;Merge pairs: 3 comparisons.
+3 27 38 43 | 9 10 82;Compare the front items, take the smaller: 3 + 2 comparisons.
+3^ 9^ 10^ 27^ 38^ 43^ 82^;Final merge: 6 comparisons. Total 14.`),
+R(`10 80 30 90 40 50 70*;Pivot 70, i=0.
+10^ 80 30 90 40 50 70*;j=0: 10 ≤ 70, stays, i=1. 80 is skipped.
+10^ 30^ 80 90 40 50 70*;j=2: swap 30 with 80, i=2. 90 is skipped.
+10^ 30^ 40^ 90 80 50 70*;j=4: swap 40 with 80, i=3.
+10^ 30^ 40^ 50^ 80 90 70*;j=5: swap 50 with 90, i=4.
+10 30 40 50 70^ 90 80;Swap pivot into index 4: its final place.
+10 30 40 50* 70^ 90 80;Left side, pivot 50: every element stays.
+10^ 30^ 40^ 50^ 70^ 80^ 90^;Right side, pivot 80: 90 and 80 swap.`),
+'<h4>Built max-heap</h4>'+G('10:220:30 5:120:100 3:320:100 4:70:175 1:170:175','10>5 10>3 5>4 5>1',false,'Max heap with root 10')+
+R(`4 10* 3 5 1;Heapify index 1: 10 beats children 5 and 1, no swap.
+10 4* 3 5 1;Heapify index 0: swap 4 with 10.
+10 5 3 4 1;4 sinks again: swap with 5. Heap built.
+5 4 3 1 10^;Swap root with last, shrink heap, sift 1 down.
+4 1 3 5^ 10^;Remove 5 and restore the heap.
+3 1 4^ 5^ 10^;Remove 4.
+1^ 3^ 4^ 5^ 10^;Remove 3. Array is sorted.`),
+'<h4>Forest after the unions</h4>'+G('1:200:30 2:100:110 3:300:110 4:300:190 5:400:30','2>1 3>1 4>3',true,'Trees rooted at 1 and 5')+
+T(`Operation|parent[1..5]|Reason
+Start|1 2 3 4 5|Each element is its own root
+Union(1,2)|1 1 3 4 5|Equal rank: 2 under 1, rank[1]=1
+Union(3,4)|1 1 3 3 5|4 under 3, rank[3]=1
+Union(2,4)|1 1 1 3 5|Roots 1, 3: 3 under 1, rank[1]=2
+Find(4)|1 1 1 1 5|Path compression links 4 to 1`),
+graph(U,['A>B','A>C','B>D','D>E'],'BFS tree from A')+T(`Remove|Neighbours added|Queue|Distance set
+start|A|A|A=0
+A|B, C|B C|B=1, C=1
+B|D|C D|D=2
+C|none (D already marked)|D|
+D|E|E|E=3
+E|none|empty|Order A B C D E`),
+graph(U,['A>B','B>D','C>D','D>E'],'DFS tree from A')+T(`Step|Stack|Reason
+Visit A|A|Start
+Visit B|A B|First unvisited neighbour of A
+Visit D|A B D|First unvisited neighbour of B
+Visit C|A B D C|C comes before E
+Backtrack|A B D|C has nothing new
+Visit E|A B D E|Order A B D C E`),
+G(pos.replace(' E:400:110',''),'A>B A>C B>D C>D',true,'Directed acyclic graph')+adj('A>B A>C B>D C>D',true)+T(`Output|indeg A B C D|Queue
+start|0 1 1 2|A
+A|0 0 0 2|B C
+B|0 0 0 1|C
+C|0 0 0 0|D
+D|0 0 0 0|empty: 4 = V, no cycle`),
+G('100:220:28 a45:100:95 55:310:95 25:230:165 30:380:165 c12:180:240 b13:250:240 14:330:240 d16:410:240 f5:290:310 e9:380:310','100>a45:0 100>55:1 55>25:0 55>30:1 25>c12:0 25>b13:1 30>14:0 30>d16:1 14>f5:0 14>e9:1',false,'Huffman tree')+
+T(`Merge|Heap afterwards|Why
+f5 + e9 = 14|c12 b13 14 d16 a45|Two smallest
+c12 + b13 = 25|14 d16 25 a45|Two smallest
+14 + d16 = 30|25 30 a45|Two smallest
+25 + 30 = 55|a45 55|Two smallest
+45 + 55 = 100|100|Root`)+T(`Char|Code|Freq × length
+a|0|45
+b|101|39
+c|100|36
+d|111|48
+e|1101|36
+f|1100|20
+Total||224 bits (fixed 3-bit: 300, saving 25.3%)`),
+graph(W,['A>C','B>C','B>D','D>E'],'Prim tree, cost 11')+T(`Take|Edge|key B C D E|Cost
+A|-|4 1 ∞ ∞|0
+C|AC 1|2 - 8 ∞|1
+B|CB 2|- - 5 ∞|3
+D|BD 5|- - - 3|8
+E|DE 3|done|11`),
+graph(W,['A>C','B>C','B>D','D>E'],'Kruskal tree, cost 11')+T(`Edge|Decision|Components|Cost
+AC 1|accept|AC, B, D, E|1
+BC 2|accept|ABC, D, E|3
+DE 3|accept|ABC, DE|6
+AB 4|reject, cycle|ABC, DE|6
+BD 5|accept|ABCDE|11
+CD 8|not needed|V-1 edges reached|11`),
+graph(W,['A>C','B>C','B>D','D>E'],'Shortest path tree from A')+T(`Settle|A B C D E|Relaxations
+start|0 ∞ ∞ ∞ ∞|
+A|0 4 1 ∞ ∞|B=4, C=1
+C|0 3 1 9 ∞|B=1+2=3, D=1+8=9
+B|0 3 1 8 ∞|D=3+5=8
+D|0 3 1 8 11|E=8+3=11
+E|0 3 1 8 11|Path A C B D E`),
+'<p>Items (weight, value): 1 (2,3), 2 (3,4), 3 (4,5), 4 (5,6). Capacity 5. Rows are items, columns capacity.</p>'+M([0,1,2,3,4,5],[[0,[0,0,0,0,0,0]],[1,[0,0,3,3,3,3]],[2,[0,0,3,4,4,7]],[3,[0,0,3,4,5,7]],[4,[0,0,3,4,5,7]]],'2,5 1,2 0,0')+
+T(`Cell|Skip item|Take item|Keep
+item 1, c=2|0|0+3|3
+item 2, c=5|3|dp[2]+4 = 7|7
+item 3, c=4|4|0+5|5
+item 3, c=5|7|dp[1]+5 = 5|7
+item 4, c=5|7|0+6 = 6|7`)+'<p>Traceback: the value at (4,5) is unchanged from rows 3 and 2, so items 4 and 3 are skipped. It differs from row 1, so take item 2, leaving capacity 2: take item 1. Answer 7.</p>',
+'<p>X=ABCBDAB (rows), Y=BDCABA (columns). Match: diagonal + 1. Otherwise: larger of above and left.</p>'+M(['ε',...'BDCABA'],['ε',...'ABCBDAB'].map((c,i)=>[c,'0000000 0000111 0111122 0112222 0112233 0122233 0122334 0122344'.split(' ')[i].split('')]),'2,1 3,3 4,5 6,6')+
+T(`Traceback cell|Action
+B7, A6 = 4|no match, move up
+A6, A6 = 4|match A, go diagonal
+D5, B5 = 3|no match, move up
+B4, B5 = 3|match B, go diagonal
+C3, A4 = 2|no match, move left
+C3, C3 = 2|match C, go diagonal
+B2, D2 = 1|no match, move left
+B2, B1 = 1|match B. Read upwards: BCBA`)];
+const P=(h)=>h.map(x=>`<p>${x}</p>`).join('');
+const own={0:P(['Best: key is first, O(1).','Average success: (1+2+…+n)/n = (n+1)/2 = O(n).','Failure: n comparisons = O(n). Space O(1).']),1:P(['Best O(1). Worst: scan all n = O(n).','Failure, each gap equally likely: about n/2 = O(n). Space O(1).']),9:P(['Each vertex is enqueued once: O(V).','Adjacency lists scanned: Σdeg(v) = 2E.','Total O(V+E); with a matrix O(V²). Queue space O(V).']),10:P(['One call per vertex: O(V).','Every adjacency list is scanned once: O(E).','Total O(V+E); with a matrix O(V²). Stack space O(V).'])};
+let page2=`<h2>${shape(dia)}Time complexity calculations</h2>`;
+main.querySelectorAll('article').forEach((el,i)=>{
+const c=el.querySelector('.calc:not(.ex)');
+const body=own[i]||(c?c.innerHTML.replace(/<h4>.*?<\/h4>/,''):'');
+page2+=`<article><h3>${el.querySelector('h3').textContent}</h3>${body}</article>`;
+[...el.children].forEach(x=>{if(x.classList.contains('calc')||x.textContent.startsWith('Calculation and worked'))x.remove()});
+el.insertAdjacentHTML('beforeend',`<div class="calc ex"><h4>Solved numerical, step by step</h4>${X[i]}</div>`)});
+const calc2=document.createElement('section');calc2.className='calc';main.after(calc2);calc2.innerHTML=page2;
+const bar=document.createElement('div');bar.className='tabs';nav.before(bar);
+const show=p=>{main.hidden=nav.hidden=p>0;calc2.hidden=!p;[...bar.children].forEach((t,i)=>t.setAttribute('aria-pressed',i===p))};
+['Notes and numericals','Time complexity calculations'].forEach((n,i)=>{const t=document.createElement('button');t.textContent=n;t.onclick=()=>show(i);bar.append(t)});
+show(0);
+})();
+</script>
+<style>
+.deep{margin-top:14px}.deep h4{border-bottom:2px solid var(--g);padding-bottom:2px;text-transform:none}
+.deep ul,.deep ol{padding-left:22px;margin:6px 0}.deep li{margin:3px 0}
+.deep pre.m{background:none;color:inherit;border:1px solid #8886;border-left:6px solid var(--g);white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.deep table{margin:8px 0;font-size:.95rem}
+@media print{.deep pre.m,.deep h4{print-color-adjust:exact}.deep h4{break-after:avoid}.deep tr,.deep pre{break-inside:avoid}}
+</style>
+<script>
+window.DAA=[];
+// 1 Unordered sequential search
+DAA.push({t:`## Core idea
+Look at the elements one at a time, from the start, until the key is found or the array ends. Nothing is assumed about the order.
+## How it works
+1. Start at index 0.
+2. Compare A[i] with the key x.
+3. If they are equal, return i and stop.
+4. Otherwise move to i+1.
+5. If the loop finishes, return -1 (not found).
+## Why it is correct
+Loop invariant: before checking index i, x is not in A[0..i-1].
+- Initialisation: at i = 0 that part is empty, so the statement is true.
+- Maintenance: if A[i] is not x, then x is not in A[0..i].
+- Termination: we either return a matching index, or i = n and x is nowhere in the array.
+## Properties and limitations
+- Works on unsorted data, arrays and linked lists. In place, needs no preprocessing.
+- Returns the first occurrence.
+- Slow for large data and repeated searches, since every search may scan everything.
+## When to use and applications
+- Small or unsorted lists, or when only one search is needed.
+- Finding a contact in an unsorted list, scanning a log for an error code, searching a linked list.
+## Comparison
+Binary search needs only O(log n) probes but requires sorted data with random access. Sequential search needs neither.`,
+c:`## Basic operations, line by line
+p is the 1-based position of the key.
+|Line|Found at position p|Key absent|
+|for i = 0 to n-1 (loop test)|p|n+1|
+|if A[i] == x|p|n|
+|return|1|1|
+|Total|2p+1|2n+2|
+## Summation
+> C(n) = Σ (i=1 to p) 1 = p        (key comparisons)
+## Best case: key is first
+Example: A = [7, 3, 9, 1, 5], x = 7.
+> p = 1
+> C = 1
+> T = 2(1)+1 = 3 = Θ(1)
+## Worst case: key is last or absent
+Example: the same A with x = 5 (last) or x = 8 (absent).
+> C = Σ (i=1 to n) 1
+> C = n = Θ(n)
+## Average case
+Assume the key is present with probability q, equally likely at each of the n positions.
+> P(position p) = q/n,   P(absent) = 1-q
+> C_avg = Σ (p=1 to n) p·(q/n) + (1-q)·n
+>       = (q/n)·Σ p + (1-q)n
+>       = (q/n)·n(n+1)/2 + (1-q)n
+>       = q(n+1)/2 + (1-q)n
+> q = 1:    C_avg = (n+1)/2 = Θ(n)
+> q = 1/2:  C_avg = (n+1)/4 + n/2 = (3n+1)/4 = Θ(n)
+Example of a typical case: x = 9 in the list above is in the middle and takes 3 = (5+1)/2 comparisons.
+## Space
+Only the index i is extra, whatever n is. Auxiliary space O(1).
+## Summary
+|Case|Example|Comparisons|Time|
+|Best|x = 7 (first)|1|Θ(1)|
+|Average (present)|x = 9 (middle)|(n+1)/2|Θ(n)|
+|Worst|x = 8 (absent)|n|Θ(n)|
+|Space| |one index|O(1)|`});
+
+// 2 Ordered sequential search
+DAA.push({t:`## Core idea
+Scan a sorted list from the left. As soon as an element bigger than the key appears, the key cannot be further right, so stop.
+## How it works
+1. Start at index 0.
+2. If A[i] equals x, return i.
+3. If A[i] is greater than x, break out of the loop.
+4. Otherwise move to the next element.
+5. Return -1 if the loop ends or breaks.
+## Why it is correct
+Invariant: before checking index i, every element of A[0..i-1] is smaller than x. When A[i] > x, sorted order gives x < A[i] ≤ A[i+1] ≤ … ≤ A[n-1]. So x is neither to the left nor to the right, and returning -1 is right.
+## Properties and limitations
+- Requires ascending order. On unsorted data it can give wrong answers.
+- In place. Works on sorted linked lists.
+- Saves time mainly on unsuccessful searches; successful searches are no faster.
+## When to use and applications
+- Sorted linked lists, where binary search cannot jump to the middle cheaply.
+- Merging sorted lists, or looking up a key in a short sorted record list.
+## Comparison
+Unordered search must scan all n elements to report absence. Ordered search stops after about half on average. Binary search on a sorted array is far better at O(log n).`,
+c:`## Basic operations, line by line
+k = number of elements smaller than x. Stop at position p.
+|Line|Found at p|Stops on bigger element at p|All smaller than x|
+|loop test|p|p|n+1|
+|if A[i] == x|p|p|n|
+|if A[i] > x|p-1|p|n|
+|break / return|1|2|1|
+|Element comparisons|2p-1|2p|2n|
+## Summation
+> C = Σ (i=1 to p) 2 = 2p   (minus 1 when the key is found)
+## Best case
+Example: A = [2, 5, 8, 12, 20], x = 2 (found first), or x = 1 (first element already bigger).
+> x = 2:  C = 2(1)-1 = 1
+> x = 1:  C = 2(1)   = 2
+> T = Θ(1)
+## Worst case
+Example: x = 20 (last) or x = 25 (bigger than everything).
+> x = 20:  C = 2n-1 = 9
+> x = 25:  C = 2n   = 10
+> T = Θ(n)
+## Average case, successful search
+Each position has probability 1/n.
+> E[p] = (1/n)·Σ p = (1/n)·n(n+1)/2 = (n+1)/2
+> C_avg = 2·E[p] - 1
+>       = 2(n+1)/2 - 1
+>       = n = Θ(n)
+## Average case, unsuccessful search
+There are n+1 gaps (k = 0 to n), taken as equally likely. Elements examined = min(k+1, n).
+> E = (1/(n+1))·[ Σ (k=0 to n-1) (k+1)  +  n ]
+>   = (1/(n+1))·[ n(n+1)/2 + n ]
+>   = n/2 + n/(n+1)
+>   = Θ(n)
+Example of a typical case: x = 10 falls in the middle gap and examines 4 elements.
+## Space
+One index only: O(1).
+## Summary
+|Case|Example|Elements examined|Time|
+|Best|x = 2 or x = 1|1|Θ(1)|
+|Average success|x = 8|(n+1)/2|Θ(n)|
+|Average failure|x = 10|n/2 + n/(n+1)|Θ(n)|
+|Worst|x = 25|n|Θ(n)|
+|Space| | |O(1)|`});
+
+// 3 Binary search
+DAA.push({t:`## Core idea
+In a sorted array, check the middle element. One comparison tells you which half can still contain the key, so throw the other half away.
+## How it works
+1. Set lo = 0 and hi = n-1.
+2. Find mid = lo + (hi-lo)/2 (integer division; this form avoids overflow).
+3. If A[mid] equals x, return mid.
+4. If A[mid] < x, search the right half: lo = mid+1.
+5. Otherwise search the left half: hi = mid-1.
+6. If lo passes hi, return -1.
+## Why it is correct
+Invariant: if x is in A, then it is in A[lo..hi].
+- Initially the range is the whole array.
+- If A[mid] < x, sorted order shows that all of A[lo..mid] is smaller than x, so removing it is safe. The other side is symmetric.
+- The range shrinks every step, so the loop ends. An empty range means x is absent.
+## Properties and limitations
+- Needs sorted data and random access. In place.
+- With duplicates it returns some occurrence, not necessarily the first.
+- Keeping an array sorted makes insertion and deletion O(n).
+## When to use and applications
+- Many searches on data that rarely changes.
+- Dictionary lookup, searching sorted database indexes, finding the version that introduced a bug, searching for the smallest feasible answer.
+## Comparison
+For n = 1,000,000, sequential search may need 1,000,000 probes; binary search needs at most 20. A hash table is faster on average but does not keep keys in order.`,
+c:`## Basic operations, line by line
+k = number of loop iterations.
+|Line|Times (at most)|
+|lo = 0, hi = n-1|1|
+|while lo <= hi|k+1|
+|mid = …|k|
+|if A[mid] == x|k|
+|if A[mid] < x|k|
+|update lo or hi|k|
+Each iteration costs a constant c, so T = Θ(k).
+## Recurrence
+> T(n) = T(n/2) + c,   T(1) = d
+## Solving by substitution
+> T(n) = T(n/2) + c
+>      = [T(n/4) + c] + c = T(n/2^2) + 2c
+>      = T(n/2^3) + 3c
+>      = T(n/2^k) + kc
+> Stop when n/2^k = 1
+>      2^k = n
+>      k = log₂n
+> T(n) = T(1) + c·log₂n = d + c·log₂n = O(log n)
+The exact worst number of iterations is ⌊log₂n⌋ + 1.
+## Best case: key at the first middle
+Example: A = [3, 8, 11, 15, 20, 27, 31], x = 15.
+> k = 1, so T = Θ(1)
+## Worst case: key at the deepest level or absent
+Example: x = 31 or x = 30. Probes are 15, 27, 31.
+> k = ⌊log₂7⌋ + 1 = 2 + 1 = 3
+> T = Θ(log n)
+## Average case, successful search
+Take n = 2^h - 1. Level d of the search tree holds 2^(d-1) keys, each needing d probes.
+> S   = Σ (d=1 to h) d·2^(d-1)
+> 2S  = Σ (d=1 to h) d·2^d
+> S   = 2S - S
+>     = h·2^h - Σ (d=0 to h-1) 2^d
+>     = h·2^h - (2^h - 1)
+>     = (h-1)·2^h + 1
+> C_avg = S/n = [(h-1)(n+1) + 1] / n
+>       = ((n+1)/n)·log₂(n+1) - 1
+>       ≈ log₂n - 1 = Θ(log n)
+Check with n = 7: (1×1 + 2×2 + 4×3)/7 = 17/7 ≈ 2.43 probes. An average-type input is x = 8 (2 probes).
+An unsuccessful search with n = 2^h - 1 always takes exactly h probes.
+## Space
+The loop uses lo, hi and mid: O(1). A recursive version keeps one stack frame per level: O(log n).
+## Summary
+|Case|Example|Probes|Time|
+|Best|x = 15|1|Θ(1)|
+|Average|x = 8|about log₂n - 1|Θ(log n)|
+|Worst|x = 30|⌊log₂n⌋+1|Θ(log n)|
+|Space|iterative| |O(1)|`});
+
+// 4 Bubble sort
+DAA.push({t:`## Core idea
+Compare neighbours and swap them if they are in the wrong order. In each pass the largest remaining element "bubbles" to the end.
+## How it works
+1. Set swapped = false at the start of a pass.
+2. Compare A[j] with A[j+1] for j = 0 to n-2-i.
+3. Swap if A[j] > A[j+1] and set swapped = true.
+4. After the pass, the last i+1 positions are final.
+5. If no swap happened, the array is sorted, so stop.
+## Why it is correct
+Invariant: after pass i (counting from 0), the i+1 largest elements are in their final places at the end, in order. A pass carries the largest unsorted element right until it reaches the sorted part. If a pass makes no swap, every adjacent pair is in order, so the whole array is sorted.
+## Properties and limitations
+- Stable: equal elements are never swapped.
+- In place: O(1) extra memory.
+- Adaptive with the flag: fast on sorted input.
+- Many swaps and O(n²) time make it poor for large inputs.
+## When to use and applications
+- Teaching, very small arrays, or checking that data is already sorted.
+- Nearly sorted data where large items are out of place near the front.
+## Comparison
+Selection sort also makes O(n²) comparisons but at most n-1 swaps. Bubble sort is stable and can stop early; selection sort does neither. Insertion sort is usually faster than both.`,
+c:`## Basic operations, line by line (worst case)
+|Line|Times executed|
+|for i (loop test)|n|
+|swapped = false|n-1|
+|for j (loop test)|Σ (i=0 to n-2) (n-i) = n(n+1)/2 - 1|
+|if A[j] > A[j+1]|n(n-1)/2|
+|swap; swapped = true|n(n-1)/2|
+|if not swapped|n-1|
+## Summation
+Pass i makes n-1-i comparisons.
+> C(n) = Σ (i=0 to n-2) (n-1-i)
+> S  = (n-1) + (n-2) + … + 2 + 1
+> S  =   1   +   2   + … + (n-2) + (n-1)
+> 2S = n + n + … + n        (n-1 terms)
+> 2S = n(n-1)
+> S  = n(n-1)/2 = n²/2 - n/2
+> S  ≤ n²/2, and S ≥ n²/4 for n ≥ 2, so S = Θ(n²)
+## Best case: already sorted
+Example: [1, 2, 3, 4, 5]. The first pass makes no swap and stops.
+> C = n-1 = 4,   swaps = 0
+> T = Θ(n)
+## Worst case: reverse sorted
+Example: [5, 4, 3, 2, 1]. Every comparison causes a swap.
+> C = 4+3+2+1 = 10 = n(n-1)/2
+> swaps = 10
+> T = Θ(n²)
+## Average case: random order
+Example: [3, 1, 4, 5, 2]. Each pair (a, b) is inverted with probability 1/2, and one swap removes one inversion.
+> E[swaps] = (1/2)·n(n-1)/2 = n(n-1)/4
+The smallest element moves left only one place per pass. With probability about 1/2 it starts in the right half, forcing about n/2 passes.
+> comparisons in n/2 passes = Σ (i=0 to n/2-1) (n-1-i)
+>    = (n/2)(n-1) - (n/2)(n/2-1)/2
+>    ≈ 3n²/8
+> C_avg ≥ (1/2)(3n²/8) = 3n²/16
+> C_avg ≤ n(n-1)/2
+> So C_avg = Θ(n²)
+## Space
+Only i, j, swapped and one temporary for swapping: O(1).
+## Summary
+|Case|Example|Comparisons|Swaps|Time|
+|Best|1 2 3 4 5|n-1|0|Θ(n)|
+|Average|3 1 4 5 2|Θ(n²)|n(n-1)/4|Θ(n²)|
+|Worst|5 4 3 2 1|n(n-1)/2|n(n-1)/2|Θ(n²)|
+|Space| | | |O(1)|`});
+
+// 5 Selection sort
+DAA.push({t:`## Core idea
+Find the smallest element of the unsorted part and put it at the front of that part. Repeat.
+## How it works
+1. Treat A[0..i-1] as sorted and the rest as unsorted.
+2. Assume A[i] is the minimum (m = i).
+3. Scan j = i+1 to n-1; if A[j] < A[m], set m = j.
+4. Swap A[i] with A[m].
+5. Move the boundary one step right.
+## Why it is correct
+Invariant: before pass i, A[0..i-1] holds the i smallest elements in sorted order. The pass picks the smallest of the rest and places it at index i, so the invariant holds for i+1. After n-1 passes, the one element left must be the largest.
+## Properties and limitations
+- In place: O(1) extra memory.
+- Not stable: in [4a, 4b, 1] the first swap gives [1, 4b, 4a].
+- Not adaptive: sorted input still takes O(n²).
+- At most n-1 swaps.
+## When to use and applications
+- When writing to memory is expensive (for example flash memory), because swaps are few.
+- Small arrays, and picking the first few smallest items.
+## Comparison
+Heap sort uses the same idea of repeatedly selecting an extreme element, but a heap finds it in O(log n) instead of O(n). Compared with bubble sort it swaps far less but cannot stop early.`,
+c:`## Basic operations, line by line
+|Line|Times executed|
+|for i (loop test)|n|
+|m = i|n-1|
+|for j (loop test)|n(n+1)/2 - 1|
+|if A[j] < A[m]|n(n-1)/2|
+|m = j|0 to about n²/4|
+|swap A[i], A[m]|n-1|
+## Summation and solution
+> C(n) = Σ (i=0 to n-2) Σ (j=i+1 to n-1) 1
+>      = Σ (i=0 to n-2) (n-1-i)
+>      = Σ (i=0 to n-2) (n-1)  -  Σ (i=0 to n-2) i
+>      = (n-1)(n-1) - (n-2)(n-1)/2
+>      = (n-1)·[2(n-1) - (n-2)]/2
+>      = (n-1)·n/2
+>      = Θ(n²)
+The count does not depend on the values, so best, average and worst have the same comparisons.
+## Best case: already sorted
+Example: [1, 2, 3, 4, 5].
+> C = 10,  m = j never runs,  swap statements = 4 (each element with itself)
+> T = Θ(n²)
+## Average case: random order
+Example: [29, 10, 14, 37, 13].
+> C = 10 = n(n-1)/2
+> m = j runs at most C times
+> T = Θ(n²)
+## Worst case: most updates of m
+Example: reverse order [5, 4, 3, 2, 1].
+> C = 10
+> updates of m = 4 + 2 = 6 = ⌊n²/4⌋
+> T = Θ(n²)
+## Space
+i, j, m and one temporary: O(1).
+## Summary
+|Case|Example|Comparisons|Swaps|Time|
+|Best|1 2 3 4 5|n(n-1)/2|n-1 (self swaps)|Θ(n²)|
+|Average|29 10 14 37 13|n(n-1)/2|n-1|Θ(n²)|
+|Worst|5 4 3 2 1|n(n-1)/2|n-1|Θ(n²)|
+|Space| | | |O(1)|`});
+// 6 Merge sort
+DAA.push({t:`## Core idea
+Divide the array into two halves, sort each half, then combine the two sorted halves into one.
+## How it works
+1. If the part has one element or none, it is already sorted.
+2. Find the middle m.
+3. Recursively sort A[l..m] and A[m+1..r].
+4. Merge: keep one pointer in each half and copy the smaller front element to a temporary array.
+5. Copy what remains, then copy the result back.
+## Why it is correct
+By induction on size. Size 1 is sorted. If both halves are sorted by the recursive calls, merge always takes the smallest element not yet output, because it is at the front of one half. So the output is sorted.
+## Properties and limitations
+- Stable, if ties are taken from the left half.
+- Not in place: needs O(n) extra memory.
+- Guaranteed Θ(n log n) on every input.
+- Not adaptive in this form; recursion adds overhead on small arrays.
+## When to use and applications
+- When stability or a worst-case guarantee matters.
+- Sorting linked lists, external sorting of files too big for memory, counting inversions.
+## Comparison
+Quick sort works in place and is usually faster in practice, but can degrade to O(n²). Merge sort does its work while combining; quick sort does it while dividing.`,
+c:`## Basic operations for one call on n elements
+|Line|Cost|
+|if l >= r|Θ(1)|
+|m = (l+r)/2|Θ(1)|
+|MergeSort(left)|T(⌈n/2⌉)|
+|MergeSort(right)|T(⌊n/2⌋)|
+|Merge: comparisons|between about n/2 and n-1|
+|Merge: element copies|Θ(n)|
+## Recurrence and solution (n = 2^k)
+> T(n) = 2T(n/2) + cn,   T(1) = d
+>      = 2[2T(n/4) + cn/2] + cn = 4T(n/4) + 2cn
+>      = 4[2T(n/8) + cn/4] + 2cn = 8T(n/8) + 3cn
+>      = 2^k T(n/2^k) + kcn
+> n/2^k = 1  gives  k = log₂n
+> T(n) = n·d + cn·log₂n = Θ(n log n)
+Master theorem check: a = 2, b = 2, p = 1, f(n) = Θ(n), case 2.
+## Best case: every merge uses one half first
+Example: sorted input [1,2,3,4,5,6,7,8].
+> C(n) = 2C(n/2) + n/2,   C(1) = 0
+>      = 4C(n/4) + n/2 + n/2
+>      = 2^k C(1) + k·(n/2)
+>      = (n/2)·log₂n          (n = 8: 12 comparisons)
+> Time is still Θ(n log n) because of the copying.
+## Worst case: every merge alternates
+Example: [1,5,3,7,2,6,4,8].
+> C(n) = 2C(n/2) + (n-1),   C(1) = 0
+>      = 4C(n/4) + (n-2) + (n-1)
+>      = 2^k C(1) + Σ (i=0 to k-1) (n - 2^i)
+>      = kn - (2^k - 1)
+>      = n·log₂n - n + 1      (n = 8: 17 comparisons)
+> = Θ(n log n)
+## Average case: random order
+Example: [38,27,43,3,9,82,10]. Merging two random sorted halves of size n/2 takes on average:
+> E = n - 2(n/2)/(n/2 + 1) = n - 2n/(n+2)  ≈ n - 2
+> C_avg(n) = 2C_avg(n/2) + Θ(n)
+>          = Θ(n log n)
+It also lies between the best and worst counts, both Θ(n log n).
+## Space
+> temporary array for merging: n
+> recursion stack depth: log₂n
+> S(n) = n + O(log n) = O(n)
+## Summary
+|Case|Example|Comparisons|Time|
+|Best|1 2 3 4 5 6 7 8|(n/2) log₂n|Θ(n log n)|
+|Average|random order|about n log₂n - 1.26n|Θ(n log n)|
+|Worst|1 5 3 7 2 6 4 8|n log₂n - n + 1|Θ(n log n)|
+|Space| | |O(n)|`});
+
+// 7 Quick sort
+DAA.push({t:`## Core idea
+Choose a pivot. Move smaller or equal elements to its left and larger ones to its right. The pivot is then in its final place; sort the two sides the same way.
+## How it works (Lomuto partition)
+1. Take the last element A[r] as pivot; set i = l.
+2. Scan j from l to r-1.
+3. If A[j] ≤ pivot, swap A[i] with A[j] and increase i.
+4. Swap A[i] with A[r], so the pivot sits at index i.
+5. Recurse on A[l..i-1] and A[i+1..r].
+## Why it is correct
+Partition invariant: A[l..i-1] ≤ pivot, A[i..j-1] > pivot, and A[r] is the pivot. After the final swap the pivot has everything smaller or equal on its left and everything larger on its right. By induction the two smaller sides get sorted, so the whole part is sorted.
+## Properties and limitations
+- In place apart from the recursion stack.
+- Not stable.
+- Worst case O(n²), for example on sorted input with a last-element pivot, or all equal keys.
+- A random or median-of-three pivot makes bad cases unlikely.
+## When to use and applications
+- General in-memory sorting of arrays; many library sorts are based on it.
+- Its partition step is used by quickselect to find the k-th smallest element.
+## Comparison
+Merge sort guarantees O(n log n) and is stable but needs O(n) memory. Quick sort uses less memory and has good cache behaviour.`,
+c:`## Basic operations for one call on n elements
+|Line|Times executed|
+|if l >= r|1|
+|pivot = A[r], i = l|1|
+|for j (loop test)|n|
+|if A[j] <= pivot|n-1|
+|swap; i++|0 to n-1|
+|final swap|1|
+|two recursive calls|sizes q and n-1-q|
+## General recurrence
+> T(n) = T(q) + T(n-1-q) + cn
+q is the number of elements smaller than or equal to the pivot.
+## Best case: pivot is the median each time
+Example: [1,3,2,6,5,7,4] (n = 7, 10 comparisons).
+> C(n) = 2C((n-1)/2) + (n-1)
+> Let n = 2^k - 1 and D(k) = C(n)
+> D(k) = 2D(k-1) + 2^k - 2,   D(1) = 0
+> D(k)/2^k = D(k-1)/2^(k-1) + 1 - 2^(1-k)
+> Add for levels 2 to k:
+> D(k)/2^k = (k-1) - Σ (j=2 to k) 2^(1-j)
+>          = (k-1) - (1 - 2^(1-k))
+>          = k - 2 + 2^(1-k)
+> D(k) = k·2^k - 2^(k+1) + 2
+> C(n) = (n+1)·log₂(n+1) - 2n = Θ(n log n)
+## Worst case: pivot is the largest or smallest each time
+Example: [1,2,3,4,5].
+> C(n) = C(n-1) + (n-1),   C(1) = 0
+>      = C(n-2) + (n-2) + (n-1)
+>      = C(1) + 1 + 2 + … + (n-1)
+>      = n(n-1)/2                 (n = 5: 10)
+>      = Θ(n²)
+## Average case: all pivot ranks equally likely
+Example: a random permutation such as [10,80,30,90,40,50,70].
+> C(n) = (n-1) + (1/n)·Σ (q=0 to n-1) [C(q) + C(n-1-q)]
+> C(n) = (n-1) + (2/n)·Σ (k=0 to n-1) C(k)
+> Multiply by n:
+> n·C(n) = n(n-1) + 2·Σ (k=0 to n-1) C(k)              ...(1)
+> Replace n by n-1:
+> (n-1)·C(n-1) = (n-1)(n-2) + 2·Σ (k=0 to n-2) C(k)    ...(2)
+> (1) - (2):
+> n·C(n) - (n-1)·C(n-1) = 2(n-1) + 2C(n-1)
+> n·C(n) = (n+1)·C(n-1) + 2(n-1)
+> Divide by n(n+1):
+> C(n)/(n+1) = C(n-1)/n + 2(n-1)/(n(n+1))
+> Partial fractions: 2(n-1)/(n(n+1)) = 4/(n+1) - 2/n
+> C(n)/(n+1) = Σ (k=1 to n) [4/(k+1) - 2/k]
+>            = 4(H(n+1) - 1) - 2H(n)
+>            = 2H(n) + 4/(n+1) - 4
+> C(n) = 2(n+1)·H(n) - 4n
+> H(n) = 1 + 1/2 + … + 1/n ≈ ln n
+> C(n) ≈ 2n·ln n ≈ 1.39·n·log₂n = Θ(n log n)
+## Space
+The extra memory is the recursion stack.
+> best and average depth: O(log n)
+> worst depth: n, so O(n)
+## Summary
+|Case|Example|Comparisons|Time|Stack|
+|Best|1 3 2 6 5 7 4|(n+1)log₂(n+1) - 2n|Θ(n log n)|O(log n)|
+|Average|random|about 2n ln n|Θ(n log n)|O(log n)|
+|Worst|1 2 3 4 5|n(n-1)/2|Θ(n²)|O(n)|`});
+
+// 8 Heap and heap sort
+DAA.push({t:`## Core idea
+A max-heap is a complete binary tree, stored in an array, where each parent is at least as large as its children. So the maximum is always at the root. Heap sort removes the maximum again and again.
+## How it works
+1. Index rule: children of i are 2i+1 and 2i+2; parent of i is (i-1)/2.
+2. Heapify(i): swap A[i] with its larger child and continue downward until the rule holds.
+3. Build the heap: call Heapify from index n/2-1 down to 0.
+4. Swap the root (maximum) with the last element of the heap.
+5. Shrink the heap by one and Heapify the root. Repeat.
+## Why it is correct
+- Heapify: if both subtrees of i are heaps, moving the larger child up restores the rule at i, and the problem moves one level down.
+- Build: going bottom up, both subtrees are already heaps when i is processed.
+- Sort invariant: A[end+1..n-1] holds the largest elements in sorted order, and A[0..end] is a max-heap.
+## Properties and limitations
+- In place. Not stable.
+- Worst case O(n log n).
+- Jumps around memory, so it is often slower than quick sort in practice.
+## When to use and applications
+- When a guaranteed time and little memory are both needed.
+- Priority queues for task scheduling, Dijkstra, Prim, Huffman, and finding the k largest items.
+## Comparison
+Merge sort has the same time bound and is stable but uses O(n) memory. Selection sort also picks the extreme element each time, but takes O(n) per pick instead of O(log n).`,
+c:`## Basic operations, line by line
+|Line|Times executed|
+|Heapify: find largest|at most 2 comparisons per level|
+|Heapify: swap and recurse|at most once per level|
+|build loop: Heapify(i)|⌊n/2⌋ calls|
+|sort loop: swap A[0], A[end]|n-1|
+|sort loop: Heapify(A, end, 0)|n-1 calls|
+## Heapify recurrence
+A child subtree has at most 2n/3 nodes.
+> T(n) ≤ T(2n/3) + c
+>      ≤ T((2/3)^k·n) + kc
+> (2/3)^k·n = 1  gives  k = log(n) / log(3/2)
+> T(n) = O(log n)
+## Building the heap
+At most ⌈n/2^(h+1)⌉ nodes have height h, and each costs at most ch.
+> B(n) ≤ Σ (h=0 to log n) (n/2^(h+1))·ch
+>      ≤ (cn/2)·Σ (h=0 to ∞) h/2^h
+> Let S   = 1/2 + 2/4 + 3/8 + …
+>     S/2 =       1/4 + 2/8 + …
+> S - S/2 = 1/2 + 1/4 + 1/8 + … = 1
+> S = 2
+> B(n) ≤ (cn/2)·2 = cn = O(n)
+(The ceiling only changes the constant.)
+## Extraction phase
+> E(n) ≤ Σ (m=1 to n-1) 2·⌊log₂m⌋
+>      ≤ 2n·log₂n = O(n log n)
+> Also Σ (m=1 to n) log m ≥ (n/2)·log(n/2) = Ω(n log n)
+> Total = B(n) + E(n) = O(n) + O(n log n) = O(n log n)
+## Best case: all keys equal
+Example: [5,5,5,5,5]. Every Heapify stops at once.
+> build = Θ(n),  each of n-1 extractions = Θ(1)
+> T = Θ(n)
+With distinct keys, even the best case is Θ(n log n).
+## Average case: random distinct keys
+Example: [4,10,3,5,1]. After the swap, the small last element usually sinks almost to the bottom.
+> T = Θ(n) + Σ Θ(log m) = Θ(n log n)
+## Worst case: elements sink the full height
+Example for heavy build work: ascending input [1,2,3,4,5,6,7].
+> T = O(n) + O(n log n) = Θ(n log n)
+## Space
+The sort happens inside the array. The pseudocode's recursive Heapify uses O(log n) stack; written as a loop it uses O(1).
+## Summary
+|Case|Example|Build|Sort|Total|
+|Best|5 5 5 5 5|Θ(n)|Θ(n)|Θ(n)|
+|Average|4 10 3 5 1|Θ(n)|Θ(n log n)|Θ(n log n)|
+|Worst|1 2 3 4 5 6 7|Θ(n)|Θ(n log n)|Θ(n log n)|
+|Space| |O(1) iterative|O(log n) recursive| |`});
+
+// 9 Disjoint set
+DAA.push({t:`## Core idea
+Keep items in separate groups. Each group is a tree, and its root is the group's name. Two items are in the same group if they reach the same root.
+## How it works
+1. Start: every item is its own parent with rank 0.
+2. Find(x): follow parents up to the root.
+3. Path compression: on the way back, point every visited node straight at the root.
+4. Union(a, b): find both roots; if equal, do nothing.
+5. Otherwise hang the root of smaller rank under the other. If ranks were equal, increase the new root's rank by 1.
+## Why it is correct
+Invariant: two elements have the same root exactly when they have been joined by a chain of unions. Union links one root to another, merging exactly those two sets. Compression changes parent pointers but never the root of any element.
+## Properties and limitations
+- Nearly constant time per operation over a long sequence.
+- Cannot split sets or delete a union (without extra techniques).
+- Rank is only an upper bound on height after compression.
+- The pseudocode assumes p[x] = x and rank[x] = 0 at the start.
+## When to use and applications
+- Kruskal's algorithm, connected components, cycle detection in undirected graphs, network connectivity, image region labelling.
+## Comparison
+BFS or DFS finds components of a fixed graph in O(V+E). Union-find is better when edges arrive one at a time and queries are mixed with updates.`,
+c:`## Basic operations, line by line
+h = depth of x.
+|Line|Times executed|
+|Find: if p[x] != x|h+1|
+|Find: p[x] = Find(p[x])|h|
+|Union: two Find calls|2|
+|Union: compare, link, rank update|at most 1 each|
+So Union costs two Finds plus Θ(1).
+## Height bound with union by rank
+Claim: a root of rank r has at least N(r) = 2^r nodes.
+> N(0) = 1
+> rank rises only when two roots of rank r-1 are joined:
+> N(r) ≥ 2·N(r-1)
+>      ≥ 2^2·N(r-2)
+>      ≥ 2^r·N(0) = 2^r
+> 2^r ≤ n
+> r ≤ log₂n
+> so Find and Union are O(log n)
+## Best case: x is a root or a child of a root
+Example: Find(1) right after Union(1,2).
+> h ≤ 1, so T = Θ(1)
+## Worst case: a single operation
+Example with n = 8: Union(1,2), (3,4), (5,6), (7,8), (1,3), (5,7), (1,5), then Find(8).
+> path: 8 → 7 → 5 → 1
+> h = 3 = log₂8
+> T = Θ(log n)
+Without union by rank the tree can become a chain: Θ(n). Path compression makes 8 and 7 point to 1, so the next Find(8) takes one step.
+## Average (amortized) case over m operations
+Compression pays for a long walk by shortening later ones. Tarjan's theorem gives:
+> total = O(m·α(n))
+> per operation = O(m·α(n))/m = O(α(n)) amortized
+α is the inverse Ackermann function, at most 4 for any practical n. The proof of this theorem uses an advanced potential argument, so in exams it is quoted; the O(log n) derivation above is the part to reproduce.
+## Space
+> parent array n + rank array n = 2n = O(n)
+> recursion stack in Find: O(log n)
+## Summary
+|Case|Example|Time per operation|
+|Best|Find on a root|Θ(1)|
+|Amortized|long mixed sequence|O(α(n))|
+|Worst single|Find(8) above|Θ(log n)|
+|Space|two arrays|O(n)|`});
+// 10 BFS
+DAA.push({t:`## Core idea
+Start at a source and explore in rings: first all neighbours, then their unvisited neighbours, and so on. A queue keeps this order.
+## How it works
+1. Mark the source and put it in the queue.
+2. Remove the front vertex u.
+3. For each unvisited neighbour v, mark it and add it to the queue.
+4. Repeat until the queue is empty.
+For distances, set d[v] = d[u]+1 when v is marked.
+## Why it is correct
+Invariant: the queue holds vertices in non-decreasing distance order, spanning at most two consecutive levels k and k+1. So all vertices at distance k are processed before any at k+1. A vertex is first discovered from the previous level, which gives its shortest distance.
+## Properties and limitations
+- Finds shortest paths only when all edges have equal weight.
+- Visits only vertices reachable from the source; restart for other components.
+- The queue can grow large on wide graphs.
+## When to use and applications
+- Fewest moves in a puzzle, social network degrees of separation, web crawling, broadcasting, testing whether a graph is bipartite.
+## Comparison
+DFS uses a stack and goes deep first; it does not give shortest paths. Dijkstra is the weighted version of the same outward expansion, using a priority queue.`,
+c:`## Basic operations (adjacency list)
+|Line|Times executed|
+|initialise visited[]|V|
+|mark s; Q = [s]|1|
+|while Q not empty|at most V+1|
+|u = dequeue(Q)|at most V|
+|for v in adj[u]|Σ deg(u) = 2E (directed: E)|
+|if not visited[v]|2E|
+|mark v; enqueue(v)|at most V-1|
+## Summation and solution
+> T = c1·V + c2·V + c3·Σ (u in V) deg(u)
+>   = (c1+c2)·V + c3·2E
+>   = O(V + E)
+## Best case: source has no edges
+Example: s isolated among 5 vertices.
+> initialise V, dequeue 1, scan 0 edges
+> T = Θ(V)   (Θ(1) if visited[] is already set up)
+## Average case: a connected sparse graph
+Example: the 5-vertex graph in the numerical.
+> dequeues = 5,  neighbour checks = 2×5 = 10
+> T = Θ(V + E)
+## Worst case: connected dense graph
+Example: complete graph K5.
+> E = V(V-1)/2 = 10,  checks = 2E = 20
+> T = Θ(V + E) = Θ(V²)
+## With an adjacency matrix
+> each dequeued vertex scans a full row of V entries
+> T = V·V = Θ(V²) when all vertices are reachable
+## Space
+> visited[] = V,  queue ≤ V  (star graph from the centre: V-1)
+> auxiliary = O(V);  adjacency list itself = O(V+E)
+## Summary
+|Case|Example|Time (list)|
+|Best|isolated source|Θ(V)|
+|Average|sparse connected graph|Θ(V+E)|
+|Worst|complete graph|Θ(V²)|
+|Extra space|queue and visited|O(V)|`});
+
+// 11 DFS
+DAA.push({t:`## Core idea
+Follow one path as far as possible. When stuck, go back to the last vertex that still has an unvisited neighbour.
+## How it works
+1. Mark u as visited.
+2. Look at each neighbour v of u.
+3. If v is unvisited, call DFS(v) at once.
+4. When all neighbours are done, return to the caller (backtrack).
+To cover a disconnected graph, call DFS from every vertex still unvisited.
+## Why it is correct
+Claim: DFS(s) visits every vertex reachable from s. Suppose a reachable w is missed. On a path from s to w there is an edge (u, v) with u visited and v not. But DFS(u) checks all neighbours of u, including v, so v would have been visited. Contradiction. Marking prevents any vertex being processed twice.
+## Properties and limitations
+- Recursion (or an explicit stack) is needed; very deep graphs can overflow the call stack.
+- Does not give shortest paths.
+- Visit order depends on the neighbour order.
+## When to use and applications
+- Cycle detection, connected and strongly connected components, topological sorting, bridges and articulation points, maze solving, backtracking.
+- Undirected cycle: a visited neighbour that is not the parent. Directed cycle: an edge to a vertex still on the recursion stack.
+## Comparison
+BFS explores level by level with a queue and finds fewest-edge paths. DFS records nesting of discovery and finish times, which suits structural questions.`,
+c:`## Basic operations (adjacency list)
+|Line|Times executed|
+|initialise visited[]|V|
+|DFS(u) call|once per vertex, at most V|
+|visited[u] = true|V|
+|for v in adj[u]|Σ deg(u) = 2E (directed: E)|
+|if not visited[v]|2E|
+## Recurrence and solution
+Each call does constant work plus its own list scan, and triggers calls only for new vertices.
+> T = Σ (u visited) [c1 + c2·deg(u)]
+>   = c1·Σ 1 + c2·Σ deg(u)
+>   = c1·V + c2·2E
+>   = O(V + E)
+## Best case: start vertex has no edges
+Example: isolated s.
+> one call, 0 scans; Θ(V) including initialisation
+## Average case: connected sparse graph
+Example: the 5-vertex graph in the numerical.
+> calls = 5,  checks = 10
+> T = Θ(V + E)
+## Worst case: dense graph
+Example: complete graph K5.
+> calls = 5,  checks = 5×4 = 20
+> T = Θ(V²)
+With an adjacency matrix every call scans V entries, so T = Θ(V²).
+## Space
+> visited[] = V
+> recursion depth: path graph from one end = V (worst)
+>                  star from the centre = 2 (best)
+> auxiliary = O(V)
+## Summary
+|Case|Example|Time|Stack depth|
+|Best|isolated start|Θ(V)|1|
+|Average|sparse connected|Θ(V+E)|up to V|
+|Worst time|complete graph|Θ(V²)|V|
+|Extra space|visited and stack|O(V)| |`});
+
+// 12 Topological sort
+DAA.push({t:`## Core idea
+In a directed acyclic graph, a vertex with no incoming edge has no unfinished prerequisite, so it can come next. Remove it and repeat.
+## How it works (Kahn)
+1. Count the indegree of every vertex.
+2. Put all vertices of indegree 0 in a queue.
+3. Remove u from the queue and output it.
+4. For each edge u → v, decrease indeg[v]; if it becomes 0, enqueue v.
+5. If fewer than V vertices were output, the graph has a cycle.
+## Why it is correct
+A vertex enters the queue only after all its predecessors have been output, so every edge u → v has u before v. A DAG always has a vertex of indegree 0, and removing it leaves a DAG, so all vertices are output. In a cycle, each vertex waits for another on the cycle, so none reaches indegree 0.
+## Properties and limitations
+- Only for directed acyclic graphs.
+- The order is unique only if the queue never holds more than one vertex.
+- Detects cycles but does not list them directly.
+## When to use and applications
+- Course prerequisites, build systems, task scheduling, spreadsheet recalculation, package installation order.
+## Comparison
+The DFS method lists vertices in decreasing finish time. Both are O(V+E). Kahn is iterative and reports cycles naturally by the output count.`,
+c:`## Basic operations, line by line
+|Line|Times executed|
+|compute indeg[]: set to 0|V|
+|compute indeg[]: scan edges|E|
+|find vertices with indeg 0|V|
+|dequeue and output|at most V|
+|for v in adj[u]|at most E|
+|--indeg[v] == 0|at most E|
+|enqueue|at most V|
+|output count check|1|
+## Summation and solution
+> T = (V + E) + V + Σ (u output) [1 + outdeg(u)] + 1
+> Σ outdeg(u) = E   (acyclic graph)
+> T ≤ (V + E) + V + V + E + 1
+>   = 3V + 2E + 1
+>   = O(V + E)
+## Best case: no edges
+Example: vertices A, B, C, D with no edges.
+> E = 0, so T = Θ(V)
+## Average case: sparse DAG
+Example: A→B, A→C, B→D, C→D.
+> dequeues = 4,  decrements = 4
+> T = Θ(V + E)
+## Worst case: densest DAG
+Example: an edge i → j for every i < j.
+> E = V(V-1)/2
+> T = Θ(V + E) = Θ(V²)
+A graph with a cycle stops early in the main loop, but counting indegrees already costs Θ(V+E).
+## Space
+> indeg[] = V,  queue ≤ V,  output ≤ V
+> auxiliary = O(V)
+## Summary
+|Case|Example|Time|
+|Best|no edges|Θ(V)|
+|Average|sparse DAG|Θ(V+E)|
+|Worst|all i→j with i<j|Θ(V²)|
+|Extra space| |O(V)|`});
+
+// 13 Huffman
+DAA.push({t:`## Core idea
+Give frequent characters short codes and rare ones long codes. Build a binary tree from the bottom by repeatedly joining the two least frequent nodes.
+## How it works
+1. Make a leaf for each character and put all leaves in a min-heap.
+2. Remove the two smallest nodes.
+3. Join them under a new node whose frequency is their sum.
+4. Insert the new node back.
+5. Stop when one node remains. Label left edges 0 and right edges 1; the path to a leaf is its code.
+## Why it is correct
+- Greedy choice: in some optimal tree the two rarest symbols are siblings at the greatest depth. If other symbols sit there, swapping them with the two rarest cannot increase the total cost.
+- Optimal substructure: merge a and b into z. Then cost(T) = cost(T') + f(a) + f(b). The added term is fixed, so an optimal T' for the smaller problem gives an optimal T.
+## Properties and limitations
+- Prefix-free: no code is a prefix of another, so decoding is unambiguous.
+- Lossless and optimal among codes assigning whole bits to single symbols.
+- Needs frequencies in advance, and the code table must be shared.
+- With one symbol, give it a 1-bit code as a special case.
+## When to use and applications
+- Used inside ZIP (DEFLATE), JPEG and MP3 compression.
+## Comparison
+Fixed-length coding is simple but wasteful when frequencies differ. Arithmetic coding can get closer to the entropy limit but is more complex.`,
+c:`## Basic operations for n characters
+|Line|Times executed|Cost each|
+|build min-heap of leaves|1|O(n)|
+|while size(Q) > 1|n|O(1)|
+|extractMin (two per round)|2(n-1)|O(log n)|
+|create node, add frequencies|n-1|O(1)|
+|insert|n-1|O(log n)|
+|return root|1|O(1)|
+## Summation and solution
+Before round i the heap holds m = n-i+1 nodes.
+> T(n) = O(n) + Σ (m=2 to n) 3c·log₂m
+>      = O(n) + 3c·log₂(n!)
+> Upper: log₂(n!) = Σ log₂m ≤ n·log₂n
+> Lower: log₂(n!) ≥ Σ (m=n/2 to n) log₂m ≥ (n/2)·log₂(n/2)
+> So log₂(n!) = Θ(n log n)
+> T(n) = O(n log n)
+## Best, average and worst cases
+Every input needs exactly n-1 merges; frequencies change the tree shape more than the running time.
+- Best shape: equal frequencies, e.g. 8 symbols of frequency 1. The tree is balanced, height 3. With frequencies already sorted, a two-queue method builds it in O(n).
+- Average: mixed frequencies, e.g. 45,13,12,16,9,5. Heap version: Θ(n log n).
+- Worst shape: Fibonacci frequencies 1,1,2,3,5,8. The tree is a chain of height n-1. Building stays O(n log n).
+## Cost of writing out all codes
+> balanced tree: n codes × log n bits = Θ(n log n)
+> chain: 1 + 2 + … + (n-1) + (n-1) = Θ(n²)
+## Space
+> nodes = n leaves + (n-1) internal = 2n-1
+> heap ≤ n
+> total = O(n)
+## Summary
+|Case|Example|Tree height|Time (heap)|
+|Best shape|1 1 1 1 1 1 1 1|log₂n|O(n log n)|
+|Average|45 13 12 16 9 5|in between|Θ(n log n)|
+|Worst shape|1 1 2 3 5 8|n-1|O(n log n)|
+|Space|2n-1 nodes| |O(n)|`});
+
+// 14 Prim
+DAA.push({t:`## Core idea
+Grow a single tree. At each step add the cheapest edge that connects the tree to a vertex outside it.
+## How it works
+1. Set all keys to infinity and the start key to 0.
+2. Put all vertices in a priority queue ordered by key.
+3. Remove the vertex u with the smallest key; it joins the tree.
+4. For each neighbour v still in the queue, if weight(u,v) is below key[v], update key[v] and parent[v].
+5. Repeat until the queue is empty.
+## Why it is correct
+Cut property: for any split of the vertices into two sides, a lightest edge crossing the split belongs to some MST. Here the split is tree versus non-tree, and Prim takes a lightest crossing edge.
+Exchange argument: if an MST omits that edge e, adding e creates a cycle containing another crossing edge f with weight ≥ e. Replacing f by e does not increase the cost.
+## Properties and limitations
+- Needs a connected, undirected, weighted graph. Negative weights are allowed.
+- The MST need not be unique when weights repeat.
+- An MST does not give shortest paths between vertices.
+## When to use and applications
+- Dense graphs. Designing cable, road, pipe and electrical networks; clustering.
+## Comparison
+Kruskal picks the lightest edge anywhere and may hold a forest. Prim keeps one connected tree. Dijkstra looks similar, but its key is the total distance from the source, not one edge weight.`,
+c:`## Basic operations (binary heap, adjacency list)
+|Line|Times executed|Cost each|
+|initialise keys|V|O(1)|
+|build PQ|1|O(V)|
+|extractMin|V|O(log V)|
+|for (v,w) in adj[u]|2E|O(1)|
+|test v in PQ and w < key[v]|2E|O(1)|
+|decrease-key|at most E|O(log V)|
+Only the endpoint removed first can update the other, so E decrease-keys suffice (2E is a looser safe bound).
+## Summation and solution
+> T = O(V) + Σ (V extractions) O(log V) + Σ (u) deg(u)·O(1) + D·O(log V)
+>   = O(V) + O(V log V) + O(2E) + O(E log V)
+>   = O((V + E)·log V)
+> connected graph: E ≥ V-1
+> T = O(E log V)
+## Best case: a sparse graph
+Example: a path A-B-C-D-E, so E = V-1.
+> T = V·log V (extractions) + at most (V-1) updates
+>   = Θ(V log V) for a binary heap
+## Average case: random weights
+Example: the 5-vertex weighted graph in the numerical. A key usually improves only a few times, so typical work is below the worst bound. The exam bound remains:
+> T = O(E log V)
+## Worst case: dense graph, keys keep improving
+Example: K5 with w(i,j) = 100 - 10·min(i,j) + j, start at vertex 1. Each new tree vertex offers a cheaper edge to all remaining ones.
+> decrease-keys = E = V(V-1)/2
+> T = Θ(E log V) = Θ(V² log V) in the worst bound
+An array instead of a heap gives O(V²) + O(E) = O(V²), better for dense graphs.
+## Space
+> key[] + parent[] + PQ = 3V = O(V) extra
+> the graph itself takes O(V+E)
+## Summary
+|Case|Example|Time (binary heap)|
+|Best|path graph|Θ(V log V)|
+|Average|random weights|O(E log V)|
+|Worst|dense, repeated updates|O(E log V)|
+|Extra space| |O(V)|`});
+
+// 15 Kruskal
+DAA.push({t:`## Core idea
+Look at edges from cheapest to most expensive. Keep an edge if it joins two different components; skip it if it would make a cycle.
+## How it works
+1. Sort all edges by weight.
+2. Make each vertex its own set.
+3. Take the next edge (u, v).
+4. If Union(u, v) succeeds, add the edge to the tree.
+5. Stop after V-1 edges (an optional speed-up).
+## Why it is correct
+When an edge (u, v) is accepted, consider the cut with u's component on one side. All lighter edges have been processed, and none of them leaves this component, or it would have been merged. So (u, v) is a lightest crossing edge, which is safe by the cut property. A rejected edge closes a cycle in which it is a heaviest edge.
+## Properties and limitations
+- Undirected weighted graphs; negative weights allowed.
+- On a disconnected graph it returns a minimum spanning forest.
+- Needs all edges up front and pays for sorting them.
+## When to use and applications
+- Sparse graphs or edge lists. Network layout, clustering (stop early to get k clusters), approximation methods for travelling salesman.
+## Comparison
+Prim grows one tree using a priority queue of vertices and suits dense graphs. Kruskal grows a forest using union-find and is simpler when edges are already sorted.`,
+c:`## Basic operations, line by line
+|Line|Times executed|Cost|
+|sort edges by weight|1|O(E log E)|
+|MakeSet(v)|V|O(1) each|
+|for (u,v,w) in edges|E|O(1)|
+|Union(u,v) (two Finds)|E|O(α(V)) amortized|
+|add edge|V-1|O(1)|
+## Summation and solution
+> T = O(E log E) + O(V) + Σ (E edges) O(α(V))
+>   = O(E log E) + O(V) + O(E·α(V))
+> α(V) ≤ log V, and V ≤ E+1 in a connected graph
+> T = O(E log E)
+> E ≤ V(V-1)/2 < V²
+> log E < log V² = 2·log V
+> T = O(E log V)
+## Best case: edges already sorted
+Example: edge list given as 1, 2, 3, 4, …, using an adaptive sort and stopping after V-1 accepted edges.
+> sorting check = O(E)
+> unions = O(V·α(V)) when the first V-1 edges form the tree
+> T = O(E)
+With merge sort or heap sort the sort is still Θ(E log E).
+## Average case: random order
+Example: AB 4, AC 1, BC 2, BD 5, CD 8, DE 3.
+> T = Θ(E log E) + O(E·α(V)) = Θ(E log V)
+## Worst case: every edge must be examined
+Example: the only edge to some vertex is the heaviest one, in a dense graph.
+> all E edges are processed
+> E = Θ(V²), so T = Θ(V² log V)
+## Space
+> edge list E + parent and rank 2V + result V-1
+> total = O(V + E)
+## Summary
+|Case|Example|Time|
+|Best|pre-sorted, early stop|O(E)|
+|Average|random weights|Θ(E log V)|
+|Worst|dense, heaviest edge needed|Θ(E log V)|
+|Space| |O(V+E)|`});
+
+// 16 Dijkstra
+DAA.push({t:`## Core idea
+Always finalise the unfinished vertex that is currently closest to the source, then see whether going through it improves its neighbours.
+## How it works
+1. Set all distances to infinity and d[s] = 0; push (0, s).
+2. Pop the smallest (du, u).
+3. If du > d[u] the entry is old, so skip it.
+4. For each edge (u, v, w), if d[u]+w < d[v], update d[v] and push it. This is relaxation.
+5. Repeat until the queue is empty.
+## Why it is correct
+Invariant: when u is popped with its current value, d[u] is the true shortest distance. Any other path to u must first leave the finalised set at some vertex y. Its length up to y is at least d[y] ≥ d[u] (u was the smallest), and the remaining edges are non-negative, so it cannot be shorter.
+## Properties and limitations
+- Needs non-negative weights. With A→B 2, A→C 3, C→B -2, B is popped at 2 but its true distance is 1. A version with a visited set gives the wrong answer; this lazy code would process B again and lose its time guarantee.
+- Works on directed and undirected graphs.
+- Keep parent[v] to recover paths.
+## When to use and applications
+- Road navigation, network routing protocols such as OSPF, shortest connection planning.
+## Comparison
+BFS solves the unweighted case. Bellman-Ford allows negative edges in O(VE). Prim has the same shape but builds a minimum spanning tree.`,
+c:`## Basic operations, line by line
+|Line|Times executed|Cost each|
+|initialise d[]|V|O(1)|
+|while PQ not empty|at most E+2|O(1)|
+|extractMin|at most E+1|O(log E)|
+|stale check|at most E+1|O(1)|
+|for (v,w) in adj[u]|at most 2E|O(1)|
+|update d[v] and push|at most E|O(log E)|
+## Summation and solution
+> T = O(V) + (E+1)·O(log E) + O(2E) + E·O(log E)
+>   = O(V + E log E)
+> E < V², so log E < 2·log V
+> T = O(V + E log V)
+> which is within O((V+E)·log V)
+## Best case: the queue stays tiny
+Example: path A→B→C→D→E with source A. The queue never holds more than one entry.
+> each push and pop = O(1)
+> T = Θ(V + E) = Θ(V)
+## Average case: random weights
+Example: the weighted graph in the numerical. Only some relaxations succeed, so there are usually far fewer than E pushes.
+> T = O(E log V) as the exam bound
+## Worst case: every relaxation succeeds
+Example: vertices 0 to V-1, edge i→j (i<j) with weight 2(j-i)-1. Then d[i] = i, and going through i offers j the value 2j-i-1, which improves each time.
+> pushes = E = V(V-1)/2
+> T = Θ(E log V) = Θ(V² log V)
+An unsorted array instead of a heap gives O(V²) with decrease-in-place.
+## Space
+> d[] = V,  PQ ≤ E+1
+> extra = O(V + E);  graph = O(V + E)
+## Summary
+|Case|Example|Time|
+|Best|path graph|Θ(V)|
+|Average|random weights|O(E log V)|
+|Worst|all relaxations succeed|Θ(E log V)|
+|Space|lazy heap|O(V+E)|`});
+
+// 17 Knapsack
+DAA.push({t:`## Core idea
+Each item is either taken or left (no fractions). For every capacity, remember the best value possible so far, and update it item by item.
+## How it works
+1. Let dp[c] be the best value with capacity c, starting at 0.
+2. Take one item (weight wt, value val).
+3. For c = W down to wt: compare skipping (dp[c]) with taking (dp[c-wt]+val).
+4. Keep the larger.
+5. After all items, dp[W] is the answer.
+## Why it is correct
+Optimal substructure:
+> K(i,c) = K(i-1,c)                                 if w_i > c
+> K(i,c) = max( K(i-1,c), v_i + K(i-1,c-w_i) )      otherwise
+An optimal solution either omits item i, or includes it and fills the remaining capacity optimally. Looping downward means dp[c-wt] still holds the previous item's value, so no item is used twice. Looping upward with item (2,3) would give dp[4] = 6, using it twice.
+## Properties and limitations
+- Exact answer for integer weights.
+- Pseudo-polynomial: slow when W is huge. The problem is NP-hard.
+- The 1-D array gives only the value; recovering items needs the 2-D table or stored choices.
+## When to use and applications
+- Budget or project selection, cargo loading, memory allocation with moderate capacity.
+## Comparison
+Greedy by value/weight is optimal for fractional knapsack but can fail here: items (10,60), (20,100), (30,120) with W = 50 give greedy 160, while the optimum is 220.`,
+c:`## Basic operations, line by line
+|Line|Times executed|
+|dp[0..W] = 0|W+1|
+|for each item|n|
+|for c = W down to wt|Σ (W - wt_i + 1) over items with wt_i ≤ W|
+|dp[c] = max(…)|same as above|
+## Summation and solution
+> T = (W+1) + Σ (i=1 to n) [1 + max(0, W - w_i + 1)]
+> since W - w_i + 1 ≤ W for w_i ≥ 1:
+> T ≤ (W+1) + n + nW
+> T = O(nW)   (for n ≥ 1)
+## Best case: no item fits
+Example: W = 5, weights 6,7,8.
+> inner loop runs 0 times
+> T = Θ(W + n)
+## Average case: weights uniform from 1 to W
+Example: W = 5, weights 2,3,4,5.
+> E[W - w + 1] = (1/W)·Σ (w=1 to W) (W-w+1)
+>              = (1/W)·W(W+1)/2
+>              = (W+1)/2
+> T = n(W+1)/2 + W + n + 1 = Θ(nW)
+> the example does 4+3+2+1 = 10 updates
+## Worst case: every weight is tiny
+Example: W = 5, weights 1,1,1,1.
+> updates = n·W = 4×5 = 20
+> T = Θ(nW)
+## Why it is pseudo-polynomial
+W is written with b ≈ log₂W bits, so W ≈ 2^b and T = O(n·2^b): exponential in the input length. Trying all subsets costs 2^n.
+## Space
+> 1-D array: W+1 = O(W)
+> 2-D table: (n+1)(W+1) = O(nW)
+## Summary
+|Case|Example weights (W=5)|Updates|Time|
+|Best|6 7 8|0|Θ(n+W)|
+|Average|2 3 4 5|about nW/2|Θ(nW)|
+|Worst|1 1 1 1|nW|Θ(nW)|
+|Space|1-D| |O(W)|`});
+
+// 18 LCS
+DAA.push({t:`## Core idea
+A subsequence keeps the order of characters but may skip some. Find the longest one shared by two strings by solving it for all pairs of prefixes.
+## How it works
+1. Let dp[i][j] be the LCS length of X[1..i] and Y[1..j].
+2. Row 0 and column 0 are 0.
+3. If X[i] = Y[j], take the diagonal value plus 1.
+4. Otherwise take the larger of the value above and the value to the left.
+5. dp[m][n] is the length. Trace back from it to build the string.
+## Why it is correct
+Optimal substructure:
+- If the last characters match, there is an LCS that ends with that character, preceded by an LCS of the two shorter prefixes.
+- If they differ, an LCS cannot use both as its last character, so at least one can be dropped.
+Cells are filled row by row, so every value needed is ready.
+## Properties and limitations
+- The LCS may not be unique.
+- A subsequence is not a substring: it need not be contiguous.
+- The full table can be too large for very long strings.
+## When to use and applications
+- File comparison (diff), version control, DNA and protein sequence comparison, similarity checking.
+## Comparison
+Edit distance uses a similar table but counts insert, delete and replace operations. Longest common substring resets the cell to 0 on a mismatch.`,
+c:`## Basic operations, line by line
+|Line|Times executed|
+|set row 0 and column 0|m+n+1|
+|for i = 1 to m|m+1 tests|
+|for j = 1 to n|m(n+1) tests|
+|if X[i] == Y[j]|mn|
+|assign dp[i][j]|mn|
+## Summation and solution
+> T = (m+n+1) + Σ (i=1 to m) Σ (j=1 to n) c
+>   = (m+n+1) + Σ (i=1 to m) cn
+>   = (m+n+1) + cmn
+>   = Θ(mn)
+## Without dynamic programming
+> T(m,n) = T(m-1,n) + T(m,n-1) + c   (on a mismatch)
+> T(n,n) ≥ 2·T(n-1,n-1)
+>        ≥ 2^2·T(n-2,n-2)
+>        ≥ 2^n·T(0,0) = Ω(2^n)
+The table has only (m+1)(n+1) different subproblems.
+## Best, average and worst for filling the table
+The whole table is always filled, so all are Θ(mn).
+- Best traceback: identical strings, X = Y = ABC: 3 diagonal steps.
+- Average: X = ABCBDAB, Y = BDCABA: 7×6 = 42 cells.
+- Worst traceback: nothing in common, X = AAA, Y = BBB: up to m+n = 6 steps.
+> traceback: each step reduces i or j, so at most m+n steps = O(m+n)
+## Space
+> full table: (m+1)(n+1) = O(mn)
+> length only, two rows: 2(min(m,n)+1) = O(min(m,n))
+## Summary
+|Case|Example|Fill time|Traceback|
+|Best|ABC, ABC|Θ(mn)|min(m,n) steps|
+|Average|ABCBDAB, BDCABA|Θ(mn)|between|
+|Worst|AAA, BBB|Θ(mn)|m+n steps|
+|Space|full table|O(mn)| |`});
+</script>
+<script>
+(()=>{
+const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const md=src=>{let out='',kind='',buf=[];
+const flush=()=>{if(!kind)return;
+if(kind==='m')out+=`<pre class="m">${buf.join('\n')}</pre>`;
+else if(kind==='t'){const [h,...r]=buf.map(l=>l.slice(1,-1).split('|'));out+=table(h,r)}
+else out+=`<${kind}>${buf.map(x=>`<li>${x}</li>`).join('')}</${kind}>`;
+kind='';buf=[]};
+const add=(k,v)=>{if(kind!==k){flush();kind=k}buf.push(v)};
+esc(src).split('\n').forEach(l=>{let m;
+if(l.startsWith('## ')){flush();out+=`<h4>${l.slice(3)}</h4>`}
+else if(l.startsWith('> '))add('m',l.slice(2));
+else if(l.startsWith('|'))add('t',l);
+else if(l.startsWith('- '))add('ul',l.slice(2));
+else if(m=l.match(/^\d+\. (.*)/))add('ol',m[1]);
+else{flush();if(l)out+=`<p>${l}</p>`}});
+flush();return `<div class="deep">${out}</div>`};
+const notes=document.querySelectorAll('#main article'),calcs=document.querySelectorAll('section.calc > article');
+DAA.forEach((d,i)=>{
+notes[i].querySelector('pre').insertAdjacentHTML('beforebegin',md(d.t));
+calcs[i].insertAdjacentHTML('beforeend',md(d.c));
+});
+})();
+</script>
+</body></html>
