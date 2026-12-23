@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DAA revision sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#000;--y:#ffd400}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#000;--ink:#fff}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Jost,Futura,sans-serif;max-width:1060px;margin:auto;padding:24px}
+header{background:var(--y);color:#000;padding:44px 32px;clip-path:polygon(0 0,100% 0,100% 70%,92% 100%,0 100%)}
+h1{font-size:clamp(2rem,6vw,3.6rem);font-weight:800;line-height:1.05}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin:24px 0}
+a{color:inherit;font-weight:600}
+h2{display:flex;align-items:center;gap:12px;margin:40px 0 16px;border-bottom:3px solid var(--ink);padding-bottom:8px}
+h2 i{width:26px;height:26px;background:var(--y);flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;align-items:start}
+article{border:2px solid var(--ink);padding:16px;min-width:0}
+h3{font-size:1.2rem}
+pre{background:#000;color:#fff;border-left:6px solid var(--y);padding:12px;margin:10px 0;overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace}
+b.c{background:var(--y);color:#000;padding:0 6px;font-weight:600}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+td,th{border:1px solid var(--ink);padding:6px 10px;text-align:left}
+th{background:var(--y);color:#000}
+@media print{article{break-inside:avoid}pre{white-space:pre-wrap;print-color-adjust:exact}}
+body{max-width:780px}
+header{clip-path:polygon(0 0,100% 0,100% 65%,90% 100%,0 100%);padding:36px 28px}
+h1{font-size:clamp(1.8rem,5vw,2.8rem)}
+h2{margin:56px 0 8px;border-bottom:2px solid var(--ink)}
+h2 i{width:20px;height:20px}
+.grid{display:block}
+article{border:0;border-bottom:1px solid #8886;padding:28px 0}
+article p{margin:6px 0}
+h3{font-size:1.35rem;margin-bottom:8px}
+b.c{font-size:.9rem;margin-right:6px}
+.ex{border:2px solid var(--y);padding:8px 14px;margin-top:12px}
+td,th{border:0;border-bottom:1px solid #8886}
+</style>
+</head>
+<body>
+<header><h1>Design and Analysis of Algorithms</h1><p>Pseudocode, analysis and complexity, grouped by strategy</p></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<script>
+const circle='circle(50%)',tri='polygon(50% 0,100% 100%,0 100%)',dia='polygon(50% 0,100% 50%,50% 100%,0 50%)',hex='polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)',sq='none',pen='polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%)';
+// [name, pseudocode, time, space, note]
+const S=[
+['Searching',circle,[
+['Unordered sequential search',`for i = 0 to n-1
+  if A[i] == x: return i
+return -1`,'Best O(1), avg and worst O(n)','O(1)','Works on any list. A failed search always makes n comparisons.'],
+['Ordered sequential search',`for i = 0 to n-1
+  if A[i] == x: return i
+  if A[i] > x: break     // cannot appear later
+return -1`,'Best O(1), avg and worst O(n)','O(1)','Needs sorted data. Failed searches stop early (about n/2 on average).'],
+['Binary search',`lo = 0, hi = n-1
+while lo <= hi
+  mid = lo + (hi-lo)/2
+  if A[mid] == x: return mid
+  if A[mid] < x: lo = mid+1
+  else: hi = mid-1
+return -1`,'Best O(1), worst O(log n)','O(1)','Extra topic. T(n) = T(n/2) + O(1).']]],
+['Brute force sorting',sq,[
+['Bubble sort',`for i = 0 to n-2
+  swapped = false
+  for j = 0 to n-2-i
+    if A[j] > A[j+1]: swap; swapped = true
+  if not swapped: break`,'Best O(n), avg and worst O(n²)','O(1)','Stable, in place. Best case relies on the swapped flag.'],
+['Selection sort',`for i = 0 to n-2
+  m = i
+  for j = i+1 to n-1
+    if A[j] < A[m]: m = j
+  swap A[i], A[m]`,'All cases O(n²)','O(1)','Not stable. At most n-1 swaps.']]],
+['Divide and conquer',tri,[
+['Merge sort',`MergeSort(A, l, r)
+  if l >= r: return
+  m = (l+r)/2
+  MergeSort(A, l, m)
+  MergeSort(A, m+1, r)
+  Merge(A, l, m, r)   // two-pointer merge`,'All cases O(n log n)','O(n)','Stable. T(n) = 2T(n/2) + O(n).'],
+['Quick sort',`QuickSort(A, l, r)
+  if l >= r: return
+  pivot = A[r], i = l
+  for j = l to r-1
+    if A[j] <= pivot: swap A[i], A[j]; i++
+  swap A[i], A[r]
+  QuickSort(A, l, i-1)
+  QuickSort(A, i+1, r)`,'Best and avg O(n log n), worst O(n²)','Stack: avg O(log n), worst O(n)','Not stable. A random pivot makes the worst case unlikely.']]],
+['Data structures',hex,[
+['Heap and heap sort',`Heapify(A, n, i)          // max-heap
+  big = largest of i, 2i+1, 2i+2 (within n)
+  if big != i: swap A[i], A[big]
+              Heapify(A, n, big)
+HeapSort(A, n)
+  for i = n/2-1 down to 0: Heapify(A, n, i)
+  for end = n-1 down to 1
+    swap A[0], A[end]
+    Heapify(A, end, 0)`,'Build O(n), insert and delete O(log n), sort O(n log n)','O(1) iterative (recursive Heapify: O(log n))','Complete binary tree in an array. Not stable.'],
+['Disjoint set (union-find)',`Find(x)
+  if p[x] != x: p[x] = Find(p[x])   // path compression
+  return p[x]
+Union(a, b)
+  a = Find(a), b = Find(b)
+  if a == b: return false
+  if rank[a] < rank[b]: swap a, b
+  p[b] = a
+  if rank[a] == rank[b]: rank[a]++
+  return true`,'O(α(n)) amortized per operation','O(n)','α is the inverse Ackermann function, at most 4 in practice. Used by Kruskal.']]],
+['Graphs',dia,[
+['Breadth-first search (BFS)',`mark s; Q = [s]
+while Q not empty
+  u = dequeue(Q)
+  for v in adj[u]
+    if not visited[v]: mark v; enqueue(v)`,'O(V+E) with adjacency list','O(V)','Uses a queue. Gives shortest paths in unweighted graphs.'],
+['Depth-first search (DFS)',`DFS(u)
+  visited[u] = true
+  for v in adj[u]
+    if not visited[v]: DFS(v)`,'O(V+E) with adjacency list','O(V)','Uses a stack or recursion. Finds cycles and connected components.'],
+['DAG and topological sort (Kahn)',`compute indeg[] for all vertices
+Q = all vertices with indeg 0
+while Q not empty
+  u = dequeue(Q); output u
+  for v in adj[u]
+    if --indeg[v] == 0: enqueue(v)
+if output count < V: graph has a cycle`,'O(V+E)','O(V)','A DAG is a directed graph with no cycles; only DAGs have a topological order. Alternative: reverse DFS finish order.']]],
+['Greedy',pen,[
+['Huffman coding',`Q = min-heap of (char, freq) leaves
+while size(Q) > 1
+  a = extractMin(Q), b = extractMin(Q)
+  z = node(a, b), z.freq = a.freq + b.freq
+  insert(Q, z)
+return root   // left = 0, right = 1`,'O(n log n)','O(n)','Optimal prefix-free code: frequent characters get shorter codes.'],
+["Prim's MST",`key[all] = ∞, key[s] = 0
+PQ = all vertices by key
+while PQ not empty
+  u = extractMin(PQ)
+  for (v, w) in adj[u]
+    if v in PQ and w < key[v]
+      key[v] = w, parent[v] = u`,'O((V+E) log V) with binary heap; O(V²) with matrix','O(V) besides graph','Grows one tree. Good for dense graphs (matrix version).'],
+["Kruskal's MST",`sort edges by weight
+MakeSet(v) for all v
+for (u, v, w) in edges
+  if Union(u, v): add edge to MST`,'O(E log E) = O(E log V)','O(V+E)','Grows a forest. Good for sparse graphs.'],
+["Dijkstra's shortest path",`d[all] = ∞, d[s] = 0, PQ = {(0, s)}
+while PQ not empty
+  (du, u) = extractMin(PQ)
+  if du > d[u]: continue
+  for (v, w) in adj[u]
+    if d[u] + w < d[v]
+      d[v] = d[u] + w; push (d[v], v)`,'O((V+E) log V)','O(V+E)','Extra topic. Fails with negative edge weights.']]],
+['Dynamic programming',circle,[
+['0/1 knapsack',`dp[0..W] = 0
+for each item (wt, val)
+  for c = W down to wt
+    dp[c] = max(dp[c], dp[c-wt] + val)`,'O(nW), pseudo-polynomial','O(W)','Extra topic. Greedy by value/weight is not optimal here.'],
+['Longest common subsequence',`dp[0][*] = dp[*][0] = 0
+for i = 1 to m
+  for j = 1 to n
+    if X[i] == Y[j]: dp[i][j] = dp[i-1][j-1] + 1
+    else: dp[i][j] = max(dp[i-1][j], dp[i][j-1])`,'O(mn)','O(mn)','Extra topic. Shows overlapping subproblems and optimal substructure.']]]];
+const D=`Checks elements one by one until the key is found or the list ends.|Needs no order, so no element can be skipped. Expected successful cost is (n+1)/2 if each position is equally likely.|A=[7,3,9,1,5], key 1: compare 7, 3, 9, 1. Found at index 3 after 4 comparisons; the average here is 3.
+Sequential search on a sorted list that stops once the key is passed.|Order proves absence early, but worst case stays linear.|A=[2,5,8,12,20], key 10: compare 2, 5, 8, 12, then stop. 4 elements checked instead of 5.
+Repeatedly halves a sorted array around its middle element.|Worst-case probes are ⌊log₂n⌋+1.|A=[3,8,11,15,20,27,31], key 27: mid=3 (15), go right; mid=5 (27), found in 2 probes. Worst case for n=7 is 3.
+Swaps adjacent out-of-order elements, pass after pass.|Each pass fixes the largest remaining element. Swaps equal the number of inversions.|[5,1,4,2] → [1,4,2,5] → [1,2,4,5]; a third pass makes no swap. 6 comparisons, 4 swaps.
+Picks the minimum of the unsorted part and places it next.|Always makes n(n−1)/2 comparisons, whatever the input.|[29,10,14,37,13] → [10,29,14,37,13] → [10,13,14,37,29] → [10,13,14,37,29] → [10,13,14,29,37]. 10 comparisons.
+Splits the array in half, sorts each half and merges them.|log n levels of recursion, each doing O(n) merging.|[38,27,43,3,9,82,10] → halves [3,27,38,43] and [9,10,82] → [3,9,10,27,38,43,82].
+Partitions around a pivot, then sorts both sides.|The pivot lands in its final position. Sorted input with a last-element pivot gives O(n²).|[10,80,30,90,40,50,70], pivot 70: after partition [10,30,40,50,70,90,80]; pivot index is 4.
+A max-heap is a complete binary tree where each parent ≥ its children.|For index i: children 2i+1 and 2i+2, parent ⌊(i−1)/2⌋. Height is ⌊log₂n⌋.|Build from [4,10,3,5,1] → [10,5,3,4,1]. Extract max → heap [5,4,3,1], sorted part [10].
+Maintains non-overlapping sets, each identified by a root.|Union by rank keeps trees shallow; path compression flattens them.|Elements 1 to 5: Union(1,2), Union(3,4), Union(2,4). Sets: {1,2,3,4}, {5}. Find(4) walks 4→3→1, then links 4 directly to 1.
+Visits a graph level by level from a source.|All vertices at distance k are visited before distance k+1.|Undirected edges AB, AC, BD, CD, DE from A: order A,B,C,D,E. Distance to E is 3.
+Explores as far as possible along a path before backtracking.|In directed graphs, an edge back to a vertex on the current path means a cycle.|Same graph from A, neighbours alphabetical: A,B,D,C,E.
+A linear order of a DAG with u before v for every edge u→v.|Every DAG has a vertex with indegree 0. The order may not be unique.|A→B, A→C, B→D, C→D: indegrees 0,1,1,2. Orders: ABCD or ACBD.
+A variable-length prefix code built from symbol frequencies.|Greedy choice: merge the two least frequent nodes. No code is a prefix of another.|a45 b13 c12 d16 e9 f5: merges 14, 25, 30, 55, 100. Code lengths 1,3,3,3,4,4. Total 224 bits against 300 fixed-length, saving 25.3%.
+A minimum spanning tree connects all V vertices with V−1 edges at least total weight.|Cut property: the lightest edge crossing a cut is safe to add.|Edges AB4, AC1, BC2, BD5, CD8, DE3, start A: take AC1, CB2, BD5, DE3. Cost 11.
+Builds an MST by adding the lightest edge that forms no cycle.|Union-find detects cycles.|Same graph: AC1, BC2, DE3, reject AB4 (cycle), BD5. Cost 11.
+Finds shortest paths from one source with non-negative weights.|The closest unsettled vertex already has its final distance.|Same graph from A: A=0, C=1, B=3, D=8, E=11.
+Choose items, each at most once, to maximise value within capacity W.|dp[c] = best value with capacity c. Loop downwards so an item is not reused.|(weight,value): (2,3),(3,4),(4,5),(5,6), W=5. After two items dp=[0,0,3,4,4,7]; answer 7.
+The longest sequence appearing in order, not necessarily contiguously, in both strings.|A match extends the diagonal; otherwise drop one character from either string.|X=ABCBDAB, Y=BDCABA: length 4, for example BCBA.`.split("\n").map(r=>r.split("|"));let j=0;
+const shape=c=>`<i style="clip-path:${c}"></i>`;
+const table=(h,r)=>`<div class="wrap"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+let out=`<section id="s0"><h2>${shape(tri)}Asymptotic analysis</h2><p><b class="c">Definition</b>Describes how time or space grows as input size n grows, ignoring constants and lower-order terms.</p>`+
+table(['Notation','Meaning','Definition (n ≥ n₀, c &gt; 0)'],[
+['O','Upper bound','0 ≤ f(n) ≤ c·g(n)'],['Ω','Lower bound','0 ≤ c·g(n) ≤ f(n)'],['Θ','Tight bound','c₁g(n) ≤ f(n) ≤ c₂g(n)'],['o','Strictly smaller','f(n)/g(n) → 0'],['ω','Strictly larger','f(n)/g(n) → ∞']])+
+`<p style="margin:12px 0"><b class="c">Growth</b> 1 &lt; log n &lt; √n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2ⁿ &lt; n!</p><p style="margin-bottom:12px">Best, average and worst describe inputs; O, Ω and Θ describe bounds. Either bound can apply to any case.</p><p><b class="c">Master theorem</b> For T(n) = aT(n/b) + f(n), with a ≥ 1, b &gt; 1 and p = log<sub>b</sub>a: if f = O(n<sup>p−ε</sup>), T = Θ(n<sup>p</sup>). If f = Θ(n<sup>p</sup>), T = Θ(n<sup>p</sup> log n). If f = Ω(n<sup>p+ε</sup>) and a·f(n/b) ≤ k·f(n) for some k &lt; 1, T = Θ(f).</p><div class="ex"><p><b class="c">Numerical 1</b>3n² + 5n + 2 = Θ(n²), since 3n² ≤ f(n) ≤ 10n² for n ≥ 1.</p><p><b class="c">Numerical 2</b>2T(n/2)+n → Θ(n log n); 4T(n/2)+n → Θ(n²); T(n/2)+1 → Θ(log n); 2T(n/2)+n² → Θ(n²).</p></div></section>`;
+S.forEach(([g,c,l],k)=>out+=`<section id="s${k+1}"><h2>${shape(c)}${g}</h2><div class="grid">`+l.map(([n,p,t,s,x])=>{const [d,th,ex]=D[j++];return `<article><h3>${n}</h3><p><b class="c">Definition</b>${d}</p><p><b class="c">Theory</b>${th} ${x}</p><pre>${p.replace(/</g,'&lt;')}</pre><p><b class="c">Time</b> ${t}</p><p><b class="c">Space</b> ${s}</p><p class="ex"><b class="c">Numerical</b>${ex}</p></article>`}).join('')+'</div></section>');
+out+=`<section><h2>${shape(sq)}Greedy vs DP vs divide and conquer</h2>`+table(['Strategy','Idea','Subproblems'],[['Greedy','Take the best local choice, never undo','One remains after each choice'],['Divide and conquer','Split, solve, combine','Independent'],['Dynamic programming','Store and reuse answers','Overlapping']])+'</section>';
+main.innerHTML=out;
+nav.innerHTML=['Asymptotics',...S.map(s=>s[0])].map((n,i)=>`<a href="#s${i}">${n}</a>`).join('');
+</script>
+</body>
+</html>
